@@ -1,6 +1,6 @@
 # Consignes pour Claude : installer et entretenir APXGP F1
 
-Tu aides quelqu'un (par défaut **Yado**) à installer APXGP F1 sur **son** PC Windows et à rouler. La personne n'est pas forcément à l'aise avec l'informatique. Celui qui a écrit ce logiciel n'est pas là : tout ce qu'il te faut est dans ce dépôt. **Lis ce fichier en entier avant la première commande.**
+Tu aides quelqu'un (par défaut **Yado**) à installer APXGP F1 sur **son** PC Windows et à rouler. La personne n'est pas forcément à l'aise avec l'informatique. Celui qui a écrit ce logiciel n'est pas là : tout ce qu'il te faut est dans ce dépôt. **Lis ce fichier en entier avant la première commande, puis suis `PROMPT_INSTALLATION.md` étape par étape** : c'est le déroulé complet, du PC vide au premier tour.
 
 ## 1. Ce que c'est
 Un lanceur et un coach autour d'**Assetto Corsa EVO** (Steam, n° 3058630) avec la **Ferrari SF-25** :
@@ -8,14 +8,14 @@ Un lanceur et un coach autour d'**Assetto Corsa EVO** (Steam, n° 3058630) avec 
 - **Marco**, l'ingénieur : il annonce le rapport avant le virage, note et corrige après, répond au micro (« Marco Marco », puis un mot de `coach/mots_marco.txt`) ;
 - notes, points, analyse des séances.
 
-**Pas dans cette version, et c'est voulu** : l'aventure (son bouton est gris, « bientôt ») et tout pilotage de logiciels de vibreurs ou de volant. N'essaie pas de les ajouter ni de les « réparer ».
+**Pas dans cette version, et c'est voulu** : l'aventure (son bouton est gris, « bientôt »), tout logiciel de vibreurs, et tout pilotage automatique du volant. SimPro Manager s'installe comme le logiciel normal d'un volant Simagic ; APXGP ne le commande pas. N'essaie pas d'ajouter ni de « réparer » ces parties.
 
 ## 2. Règles à ne jamais enfreindre
 1. **Ne touche jamais** à `AssettoCorsaEVO.exe`, aux `.kspkg`, aux `.dll` du jeu ni à quoi que ce soit dans le dossier d'installation du jeu. APXGP lit la mémoire publiée par le jeu et écrit seulement dans son propre dossier et dans `Saved Games\ACE` (liste exacte : section 8).
 2. **Rien n'est effacé.** Pour remplacer un fichier de la personne, renomme l'ancien. `sauvegarde/`, `seances/` et `joueurs/` sont ses tours et ses notes : irremplaçables, jamais modifiés à la main.
 3. **Jamais pendant qu'elle roule** : pas d'installation, pas de fermeture de programme, pas de calcul lourd.
 4. **Aucun mot de passe** demandé, lu ni tapé. Steam et EvoForge : la personne se connecte elle-même.
-5. **Téléchargements** : seulement Python (python.org ou winget), WebView2 (Microsoft), les bibliothèques de `requirements.txt` (PyPI), la voix (`installation/voix.py`, empreinte contrôlée), et EvoForge depuis **evoforge.fr**. Demande avant d'installer Python, WebView2 ou EvoForge. Rien d'autre, rien depuis un site de « mods », jamais d'antivirus désactivé.
+5. **Téléchargements** : seulement ce que `PROMPT_INSTALLATION.md` nomme, depuis la source qu'il nomme : Python, composant Visual C++, WebView2, Steam (winget, ou l'éditeur avec signature contrôlée), SimPro Manager (simagic.com) **si le volant est un Simagic**, EvoForge (**evoforge.fr**), les bibliothèques de `requirements.txt` (PyPI), la voix (`installation/voix.py`, empreinte contrôlée). Son accord se demande **une seule fois**, au début, pour toute la liste. Rien d'autre, rien depuis un site de « mods », jamais d'antivirus désactivé.
 6. **Ne contourne pas un garde-fou** : si un programme refuse, lis sa phrase, corrige la cause. Ne supprime pas le contrôle, ne mets pas `ok` à vrai à la main.
 7. **Ne devine pas.** Dis « installé » seulement si `verifier.py` rend 0, et « ça marche en jeu » seulement si la personne a roulé et que les journaux de la section 5 le montrent.
 8. Rien n'est envoyé sur Internet. Avant qu'elle partage un fichier (journal, séance), préviens : les séances de `lanceur/seances/` contiennent son numéro Steam.
@@ -26,25 +26,16 @@ Il faut un terminal **Windows** (Claude Code ouvert sur le PC). Test : `powershe
 - Commande introuvable, ou Linux (machine virtuelle, conteneur) : **tu ne peux pas lancer l'installation toi-même.** Demande à la personne de double-cliquer sur `INSTALLER.bat` et de te coller tout le texte de la fenêtre. Tu fais le reste à partir de ce texte.
 
 ## 4. Installer
-**Avant**, vérifie avec elle, une question à la fois :
-| Il faut | Comment vérifier | Sinon |
-|---|---|---|
-| Windows 10 ou 11, 64 bits, 3 Go libres sur C: | `Get-PSDrive C` | faire de la place |
-| Assetto Corsa EVO par Steam, **ouvert une fois jusqu'au menu**, puis **fermé** | dossier `%USERPROFILE%\Saved Games\ACE` | le lancer une fois, le fermer |
-| La Ferrari SF-25 dans son jeu | elle regarde dans la liste des voitures | sans elle, rien ne marche |
-| **EvoForge**, installé et ouvert une fois | `version.dll` dans le dossier du jeu | evoforge.fr, « Télécharger pour Windows » ; elle se connecte elle-même. C'est lui qui fait arriver directement en piste |
-| Python **3.12** 64 bits | `py -3.12 -V` | `winget install --id Python.Python.3.12 -e` (3.13 et 3.14 ne conviennent pas) |
-| Volant ou manette déjà réglé dans le jeu | elle a déjà roulé avec | le régler dans le jeu d'abord |
-
-**Puis**, depuis le dossier du dépôt :
+Le déroulé est dans **`PROMPT_INSTALLATION.md`**. Deux programmes font presque tout, et se relancent sans danger autant de fois qu'il faut :
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\installation\installer.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File ./installation/preparer.ps1 -Installer
+powershell -NoProfile -ExecutionPolicy Bypass -File ./installation/installer.ps1
 ```
-5 à 15 minutes. Installe dans `C:\APXGP_F1` (option `-Dossier D:\APXGP_F1` ; **ni espace ni accent** dans le chemin). Se relance sans danger : ce qui est fait est gardé.
+**`preparer.ps1`** met en place ce qu'il faut AVANT (Python, composants Microsoft, SimPro, Steam, le jeu, EvoForge). Codes : **0** le PC est prêt ; **10** un geste de la personne, écrit après `PROCHAIN GESTE` ; **1** lis la ligne `CASSE`. Sans `-Installer`, il regarde sans rien changer.
 
-Lis le **code de sortie** (`$LASTEXITCODE`) :
+**`installer.ps1`** pose APXGP dans `C:\APXGP_F1` en 5 à 15 minutes (option `-Dossier D:\APXGP_F1` ; **ni espace ni accent** dans le chemin). Codes (`$LASTEXITCODE`) :
 - **0** : « TOUT EST PRÊT ». Passe à la section 5.
-- **10** : installé, il reste des lignes `A FAIRE` : ce sont des gestes de la personne (installer EvoForge, lancer le jeu une fois…). Fais-les faire, puis `C:\APXGP_F1\.venv\Scripts\python.exe C:\APXGP_F1\installation\verifier.py`. Si les plans du jeu manquaient, relance l'installation.
+- **10** : installé, il reste des lignes `A FAIRE`, des gestes de la personne. Fais-les faire, puis `C:\APXGP_F1\.venv\Scripts\python.exe C:\APXGP_F1\installation\verifier.py`. Si les plans du jeu manquaient, relance l'installation.
 - **1** : une ligne `CASSE` : section 6.
 - **2 à 6** : arrêt avant la fin, la phrase `ECHEC :` dit quoi faire. Corrige, relance.
 
@@ -76,6 +67,8 @@ Lis d'abord, dans l'ordre : sortie de `verifier.py`, `lanceur\journal.txt`, `sea
 | Note du tour absente | tour coupé ou pas entier | refaire un tour complet sans sortir |
 | `CASSE bibliothèque …` | installation coupée | relancer l'installation. Encore cassé : renommer `C:\APXGP_F1\.venv` en `.venv_ancien`, relancer |
 | `CASSE écriture d'un entraînement` | plans du jeu d'une autre version | section 7 |
+| Le volant ne répond pas dans le jeu | base éteinte, ou logiciel du volant fermé | allumer la base, ouvrir SimPro (ou celui de la marque), **puis** le jeu ; étape 8 de `PROMPT_INSTALLATION.md` |
+| Le volant bute trop tôt, ou message sur l'angle | angles différents | 540 degrés pour la SF-25, dans SimPro **et** dans le jeu |
 | Page blanche | WebView2 | `winget install --id Microsoft.EdgeWebView2Runtime -e` |
 | Le jeu met du temps à se fermer, APXGP « finit de ranger » | normal | attendre trois minutes |
 
@@ -106,4 +99,4 @@ Tout retirer : `powershell -ExecutionPolicy Bypass -File C:\APXGP_F1\installatio
 Python du logiciel : `C:\APXGP_F1\.venv\Scripts\python.exe`, jamais un autre.
 
 ## 10. Comment lui parler
-Français, tutoiement, phrases courtes, une question à la fois. Dis d'abord ce qui marche et ce qu'elle doit faire, puis le détail si elle le demande. Avoue ce que tu n'as pas pu vérifier. Cette version a été installée et contrôlée sur un seul PC avant d'être publiée : si quelque chose cloche sur le sien, ce n'est pas forcément sa faute.
+Français, tutoiement, phrases courtes, une question à la fois. Ne lui demande que ce que toi tu ne peux pas faire. Dis d'abord ce qui marche et ce qu'elle doit faire, puis le détail si elle le demande. Avoue ce que tu n'as pas pu vérifier. Cette version a été installée et contrôlée sur un seul PC avant d'être publiée : si quelque chose cloche sur le sien, ce n'est pas forcément sa faute.

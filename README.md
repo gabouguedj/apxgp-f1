@@ -5,29 +5,31 @@ Un coach et un lanceur pour **Assetto Corsa EVO** avec la **Ferrari SF-25** : en
 L'aventure est grisée : elle arrive plus tard.
 
 ## Il te faut
-- Windows 10 ou 11 et 3 Go libres ;
-- Assetto Corsa EVO (Steam), ouvert au moins une fois, avec la SF-25 ;
-- [EvoForge](https://evoforge.fr), installé et ouvert une fois (gratuit) ;
-- un volant ou une manette déjà réglé dans le jeu.
+- un PC Windows 10 ou 11 avec 5 Go libres, plus la place du jeu ;
+- **Assetto Corsa EVO** sur ton compte Steam (jeu payant), avec la SF-25 ;
+- un volant ou une manette ;
+- **Claude Code** sur ce PC (dans l'application Claude pour Windows, onglet Code).
+
+Le reste (Python, SimPro Manager si ton volant est un Simagic, EvoForge, la voix de Marco…), ton Claude s'en occupe.
 
 ## Installer avec Claude
 Ouvre **Claude Code** sur ton PC et colle ce texte en entier :
 
 ```text
-Installe APXGP F1 sur mon PC Windows. Je m'appelle Yado, je ne suis pas informaticien.
+Installe APXGP F1 sur mon PC Windows, du début à la fin. Je m'appelle Yado, je ne suis pas informaticien : fais tout ce que tu peux faire toi-même.
 
-1. Télécharge le dépôt https://github.com/gabouguedj/apxgp-f1 dans mon dossier Documents (git clone, ou le ZIP si git manque).
-2. Lis CLAUDE.md EN ENTIER avant toute autre commande : ce sont tes consignes, suis-les dans l'ordre, règles de la section 2 comprises.
-3. Vérifie d'abord que ton terminal est bien Windows (section 3). Sinon, dis-moi quoi double-cliquer et ce que je dois te recopier.
-4. Contrôle le tableau « Avant » de la section 4. S'il manque quelque chose, dis-moi quoi faire, une chose à la fois, et attends ma réponse. Demande-moi avant d'installer Python, WebView2 ou EvoForge.
-5. Lance l'installation, lis le code de sortie, puis répare ce qui est CASSE et fais-moi faire ce qui est A FAIRE, jusqu'à ce que verifier.py réponde « TOUT EST PRÊT ».
-6. Guide-moi pour le premier tour à Monza (section 5), puis lis les journaux et dis-moi ce qui a vraiment marché.
+1. Télécharge https://github.com/gabouguedj/apxgp-f1 dans mon dossier Documents (git clone, ou le ZIP si git manque).
+2. Lis CLAUDE.md puis PROMPT_INSTALLATION.md EN ENTIER avant toute autre commande. Ce sont tes consignes.
+3. Suis les étapes de PROMPT_INSTALLATION.md dans l'ordre, sans en sauter, jusqu'à la dernière. Contrôle chaque étape avant de passer à la suivante.
 
-Ne touche jamais aux fichiers du jeu, n'efface rien, ne contourne aucun contrôle, ne me demande aucun mot de passe. Si tu n'es pas sûr de quelque chose, dis-le au lieu de deviner. Parle-moi en français, simplement.
+Je suis d'accord pour que tu installes : Python 3.12, le composant Visual C++, WebView2, Steam, SimPro Manager (seulement si mon volant est un Simagic), EvoForge, et APXGP F1 avec ses bibliothèques et sa voix. Seulement depuis les sources écrites dans PROMPT_INSTALLATION.md. Pour toute autre chose, demande-moi.
+
+Ne m'arrête que pour ce que toi tu ne peux pas faire (un mot de passe, une fenêtre Windows, le volant, conduire). Une seule chose à la fois, avec des mots simples, et attends ma réponse.
+Ne touche jamais aux fichiers du jeu, n'efface rien, ne contourne aucun contrôle, ne me demande aucun mot de passe. Si tu n'es pas sûr, dis-le au lieu de deviner. Parle-moi en français.
 ```
 
 ## Installer sans Claude
-Double-clique sur `INSTALLER.bat`, lis la dernière ligne, puis l'icône « APXGP F1 » du bureau.
+Suis les étapes 3 à 7 de `PROMPT_INSTALLATION.md` à la main, puis double-clique sur `INSTALLER.bat`, lis la dernière ligne, puis l'icône « APXGP F1 » du bureau.
 
 ## Bon à savoir
 - Rien ne part sur Internet : tes tours restent dans `C:\APXGP_F1`.
