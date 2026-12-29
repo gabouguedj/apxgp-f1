@@ -1,0 +1,86 @@
+allume-toi
+réveille-toi
+tu es là
+éteins-toi
+bonne nuit
+silence
+tais-toi
+parle
+reprends
+merci
+c'est tout
+prochain virage
+virage
+vitesse
+freinage
+virage suivant
+virage précédent
+détail
+pourquoi
+note
+ma note
+chrono
+mon temps
+bilan
+où je perds
+record
+objectif
+mon niveau
+répète
+batterie
+la batterie
+essence
+pneus
+les pneus
+mes pneus
+état des pneus
+position
+l'écart devant
+la voiture de devant
+mode conduite
+mode rapide
+mode complet
+mode bavard
+mode découverte
+mode qualif
+que le freinage
+travaille le freinage
+que la trajectoire
+travaille la trajectoire
+que la vitesse
+travaille la vitesse
+que les rapports
+travaille les rapports
+que les gaz
+travaille les gaz
+que les lignes droites
+travaille les lignes droites
+ajoute le freinage
+ajoute la trajectoire
+ajoute la vitesse
+ajoute les rapports
+ajoute les gaz
+enlève le freinage
+enlève la trajectoire
+enlève la vitesse
+enlève les rapports
+enlève les gaz
+parle avant
+parle après
+juste la note
+que les erreurs
+mode course
+plus fort
+moins fort
+panneau
+menu
+enregistre
+enregistre la partie
+stop enregistrement
+arrête l'enregistrement
+enregistre mon micro
+allume mon micro
+coupe mon micro
+éteins mon micro
+aide
+commandes

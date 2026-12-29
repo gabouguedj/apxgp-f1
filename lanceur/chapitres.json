@@ -1,0 +1,50 @@
+{
+ "medailles": {
+  "bronze": "1 tour valide qui réussit l'objectif",
+  "argent": "3 tours valides de suite qui réussissent l'objectif",
+  "or": "l'argent, plus un tour réussi à moins d'une seconde de ton record",
+  "marco": "médaille secrète : un tour réussi plus rapide que ton record"
+ },
+ "chapitres": [
+  {
+   "numero": 1,
+   "titre": "Imola au crépuscule",
+   "seance": "ACE_crepuscule",
+   "objectif": "Rivazza sans patiner",
+   "accroche": "Salut Yado ! Ce soir, Imola au coucher du soleil. On travaille la sortie de la Rivazza : gaz progressif, l'arrière ne doit pas glisser.",
+   "mesure": {
+    "type": "patinage_max",
+    "de": "Rivazza 1",
+    "a": "Rivazza 2",
+    "seuil": 0.15
+   },
+   "reference_ms": 86463
+  },
+  {
+   "numero": 2,
+   "titre": "La Tosa",
+   "seance": "ACE_crepuscule",
+   "objectif": "Sortir de la Tosa à 136 km/h",
+   "accroche": "Yado, c'est Marco. Elena vient d'appeler : le deuxième baquet est libre, et elle te donne cette séance pour la convaincre. Alors on soigne la Tosa : freine droit, passe-la en deuxième, et remets les gaz tôt. Je veux 136 à la sortie. Je te parle à chaque virage.",
+   "mesure": {
+    "type": "vitesse_sortie",
+    "virage": "Tosa",
+    "seuil": 136
+   },
+   "reference_ms": 86463
+  },
+  {
+   "numero": 3,
+   "titre": "La Variante Alta",
+   "seance": "ACE_crepuscule",
+   "objectif": "Sortir de la Variante Alta à 130 km/h",
+   "accroche": "Dernier morceau du puzzle, la Variante Alta. Monte sur le vibreur sans sauter, et sors à 130.",
+   "mesure": {
+    "type": "vitesse_sortie",
+    "virage": "Variante Alta",
+    "seuil": 130
+   },
+   "reference_ms": 86463
+  }
+ ]
+}

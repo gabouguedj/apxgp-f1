@@ -1,0 +1,19 @@
+{
+ "actif": true,
+ "gauche": true,
+ "droite": true,
+ "ecart_du_centre": 0.215,
+ "haut": 0.01,
+ "echelle": 1.0,
+ "opacite": 1.0,
+ "seule_s": 12.0,
+ "decalee_s": 5.0,
+ "mini_s": 5.0,
+ "fondu_s": 0.4,
+ "glisse_mini_s": 0.2,
+ "glisse_maxi_s": 0.35,
+ "reste_s": 2.0,
+ "pousse_s": 0.35,
+ "suite_s": 25.0,
+ "gauche_partout": true
+}

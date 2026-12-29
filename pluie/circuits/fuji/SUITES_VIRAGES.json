@@ -1,0 +1,1 @@
+{"circuit":"fuji","regle":"temps entre la sortie d'un virage et le freinage du suivant, à la vitesse de l'IA ; même calcul que volet/a_l_ecran.py","suites":{"moins de 3.0 s":[["100R","Hairpin"],["Dunlop Corner","Virage 12","GR Supra Corner","Panasonic Corner"]],"moins de 1.5 s":[["100R","Hairpin"],["Dunlop Corner","Virage 12","GR Supra Corner","Panasonic Corner"]]}}

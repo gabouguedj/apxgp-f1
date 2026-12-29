@@ -1,0 +1,924 @@
+/* ==========================================================================
+   ecrans.css — Le style de chaque écran de LUMEN APEX (doc 05 §2.3)
+     É0  Intro               (#ecran-intro)
+     É1  Choix du jeu        (#ecran-carrousel)
+     É2  Choix de la jante   (#ecran-volant)
+     É3  Séquence de départ  (#ecran-lancement)
+     É4  En piste            (#ecran-piste)
+     +   Menu réglages et apprentissage des boutons du volant
+   ========================================================================== */
+
+/* ===================== É0 — INTRO ===================================== */
+#ecran-intro { z-index: 35; }
+/* La ligne de départ : 1 px de lumière cyan au milieu de l'écran (A1).
+   Elle est posée sur l'horizon de la scène 3D (50 % de la hauteur). */
+#ligne-depart {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  transform: scaleX(0);
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  background: linear-gradient(90deg, transparent 0%, rgba(56,232,255,0.4) 12%, #BFF8FF 50%, rgba(56,232,255,0.4) 88%, transparent 100%);
+}
+#ligne-depart::after {              /* halo large, pré-calculé */
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: -1.2rem;
+  height: 2.4rem;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(56,232,255,0.55) 0%, rgba(15,163,201,0.18) 45%, transparent 75%);
+}
+#passer-intro {
+  position: absolute;
+  right: 5rem;
+  bottom: 2.6rem;
+  opacity: 0;
+}
+
+/* ===================== É1 — CARROUSEL ================================= */
+/* Panneau d'infos du jeu actif (au-dessus des cartes, à gauche) */
+#infos-jeu {
+  position: absolute;
+  left: 5rem;
+  top: 13.5rem;
+  width: 92rem;
+  will-change: transform, opacity;
+}
+#infos-jeu .surtitre {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+#infos-jeu .surtitre .trait {
+  width: 3.2rem;
+  height: 2px;
+  background: var(--teinte);
+  box-shadow: 0 0 0.8rem var(--teinte);
+}
+#infos-jeu .surtitre .mono { color: var(--t2); font-size: 1rem; }
+#nom-jeu {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 6rem;                  /* 96 px en 2560 (doc 05 §2.2) */
+  letter-spacing: -0.01em;
+  line-height: 0.98;
+  color: var(--t1);
+  text-shadow: 0 0 2.5rem rgba(0,0,0,0.5);
+  max-width: 84rem;
+}
+#nom-jeu.long { font-size: 4.6rem; }
+#sous-titre-jeu {
+  margin: 1.1rem 0 0;
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: var(--t2);
+  letter-spacing: 0.02em;
+}
+/* Les « fiches » sous le titre : jante, installation, dernier lancement */
+#fiches-jeu {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2.2rem;
+}
+.fiche {
+  padding: 0.85rem 1.3rem 0.9rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--lisere);
+  background: rgba(11,18,32,0.55);
+  min-width: 13rem;
+}
+.fiche .libelle-petit { display: block; margin-bottom: 0.35rem; color: var(--t3); }
+.fiche .valeur {
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--t1);
+  white-space: nowrap;
+}
+.fiche .valeur.ok { color: var(--vert); }
+.fiche .valeur.ko { color: var(--jaune); }
+.fiche .valeur.mono { font-size: 1.1rem; }
+
+/* Grand monogramme fantôme du jeu, à droite (décor, parallaxe souris) */
+#monogramme {
+  position: absolute;
+  right: 4rem;
+  top: 8rem;
+  font-family: var(--police-titre);
+  font-weight: 900;
+  font-size: 20rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--teinte);
+  opacity: 0.14;
+  will-change: transform, opacity;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* La rangée de cartes en verre (tiers bas) */
+#rangee-cartes {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8.5rem;
+  height: 22rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1.7rem;
+  perspective: 90rem;               /* pour l'inclinaison 3D (±6°) */
+}
+.carte {
+  --s: 0.97;                        /* échelle au repos */
+  --ty: 0rem;                       /* décalage vertical */
+  --rx: 0deg;                       /* inclinaison (souris) */
+  --ry: 0deg;
+  position: relative;
+  width: 15rem;
+  height: 19.5rem;
+  border-radius: 1.3rem;
+  transform: translateY(var(--ty)) scale(var(--s)) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-origin: 50% 100%;
+  opacity: 0.7;
+  will-change: transform, opacity;
+  transition:
+    transform var(--d-perte) var(--ease-perte),
+    opacity var(--d-perte) var(--ease-perte);
+  cursor: pointer;
+}
+.carte.focus {
+  --s: 1.12;                        /* A6 : scale 1 → 1,12 */
+  --ty: -1rem;                      /* A6 : monte de 16 px */
+  opacity: 1;
+  z-index: 2;
+  transition:
+    transform var(--d-focus) var(--ease-focus),
+    opacity var(--d-focus) var(--ease-focus);
+}
+/* Le corps de la carte : verre + illustration générative en haut */
+.carte .corps {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  background:
+    linear-gradient(165deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 45%, rgba(255,255,255,0.06) 100%),
+    rgba(14,20,36,0.86);
+  border: 1px solid var(--lisere);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.carte .art {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 11.2rem;
+  overflow: hidden;
+}
+.carte .art svg { display: block; width: 100%; height: 100%; }
+.carte .art::after {                /* fondu de l'illustration vers le verre */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(14,20,36,0.92) 100%);
+}
+.carte .code {
+  position: absolute;
+  left: 1.2rem;
+  top: 7.9rem;
+  font-family: var(--police-titre);
+  font-weight: 900;
+  font-size: 2.3rem;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--t1);
+  text-shadow: 0 0 1.2rem var(--teinte-carte);
+}
+.carte .nom {
+  position: absolute;
+  left: 1.2rem;
+  right: 1rem;
+  top: 11.6rem;
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: 1.02rem;
+  line-height: 1.22;
+  color: var(--t1);
+}
+.carte .sous {
+  position: absolute;
+  left: 1.2rem;
+  right: 1rem;
+  top: 14.5rem;
+  font-size: 0.92rem;
+  line-height: 1.3;
+  color: var(--t2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.carte .pied {
+  position: absolute;
+  left: 1.2rem;
+  right: 1.2rem;
+  bottom: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.carte .barre-teinte {
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--teinte-carte);
+  opacity: 0.85;
+}
+.carte .puce {
+  font-family: var(--police-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--t2);
+  letter-spacing: 0.04em;
+}
+.carte.non-installe .corps { filter: saturate(0.25); }
+.carte .non-inst {
+  position: absolute;
+  right: 0.9rem;
+  top: 0.9rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 99rem;
+  background: rgba(5,7,13,0.75);
+  border: 1px solid rgba(255,210,63,0.6);
+  color: var(--jaune);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+/* Liseré + lueur à la teinte du jeu : calque pré-calculé, opacité animée */
+.carte .lueur {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid var(--teinte-carte);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--teinte-carte) 60%, transparent),
+    0 0 1.5rem color-mix(in srgb, var(--teinte-carte) 45%, transparent),
+    0 0 5rem color-mix(in srgb, var(--teinte-carte) 18%, transparent);
+  opacity: 0;
+  transition: opacity var(--d-perte) var(--ease-perte);
+  pointer-events: none;
+}
+.carte.focus .lueur { opacity: 1; transition: opacity var(--d-focus) var(--ease-focus); }
+/* Reflet spéculaire : une tache de lumière qui suit la souris
+   (ou « respire » en 4 s quand on navigue à la manette). */
+.carte .reflet-carte {
+  position: absolute;
+  left: -40%;
+  top: -40%;
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,255,255,0.35), rgba(255,255,255,0) 70%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transform: translate(var(--rfx, 60%), var(--rfy, 30%));
+  transition: opacity var(--d-perte) linear;
+  pointer-events: none;
+}
+.carte.focus .reflet-carte { opacity: 0.75; }
+body.mode-manette .carte.focus .reflet-carte { animation: reflet-respire 4s var(--ease-sine) infinite alternate; }
+@keyframes reflet-respire {
+  from { transform: translate(20%, 10%); opacity: 0.45; }
+  to   { transform: translate(105%, 55%); opacity: 0.85; }
+}
+/* Ombre de la carte sur le « sol » (statique) */
+.carte .ombre {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -1.4rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--teinte-carte) 40%, transparent), transparent);
+  opacity: 0;
+  transition: opacity var(--d-perte) linear;
+}
+.carte.focus .ombre { opacity: 0.8; }
+
+/* ===================== É2 — CHOIX DE LA JANTE ========================= */
+#ecran-carrousel.recule {
+  transform: scale(0.96);
+  opacity: 0.32;
+  transition: transform 420ms var(--ease-expo-out), opacity 420ms var(--ease-expo-out);
+}
+#ecran-carrousel {
+  transform-origin: 50% 60%;
+  transition: transform 280ms var(--ease-p2-in), opacity 280ms var(--ease-p2-in);
+}
+#ecran-volant { z-index: 20; }
+#panneau-volant {
+  position: absolute;
+  left: 9rem;
+  right: 9rem;
+  bottom: 6.6rem;
+  height: 51rem;
+  padding: 3.6rem 5rem 3rem;
+  border-radius: 2.2rem;
+  transform: translateY(130%);
+  will-change: transform;
+  background:
+    radial-gradient(70rem 30rem at 50% 0%, color-mix(in srgb, var(--teinte) 14%, transparent), transparent 70%),
+    linear-gradient(180deg, #121A2B 0%, #080C16 100%);
+}
+#panneau-volant .tete {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+#panneau-volant h2 {
+  margin: 0.6rem 0 0;
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 3.4rem;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+#panneau-volant .pour-jeu { color: var(--t2); font-size: 1.3rem; margin-top: 0.9rem; }
+#panneau-volant .pour-jeu b { color: var(--t1); font-weight: 600; }
+#rangee-volants {
+  display: flex;
+  gap: 3rem;
+  margin-top: 2.6rem;
+}
+.carte-volant {
+  position: relative;
+  flex: 1;
+  height: 31rem;
+  border-radius: 1.6rem;
+  border: 1px solid var(--lisere);
+  background:
+    radial-gradient(40rem 22rem at 50% 38%, rgba(56,232,255,0.07), transparent 70%),
+    rgba(255,255,255,0.035);
+  cursor: pointer;
+  opacity: 0.62;
+  transform: scale(0.98);
+  will-change: transform, opacity;
+  transition: transform var(--d-perte) var(--ease-perte), opacity var(--d-perte) var(--ease-perte);
+}
+.carte-volant.focus {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform var(--d-focus) var(--ease-focus), opacity var(--d-focus) var(--ease-focus);
+}
+.carte-volant .lueur {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid var(--cyan);
+  box-shadow: 0 0 1.5rem rgba(56,232,255,0.4), 0 0 5rem rgba(56,232,255,0.16), inset 0 0 3rem rgba(56,232,255,0.08);
+  opacity: 0;
+  transition: opacity var(--d-perte) linear;
+  pointer-events: none;
+}
+.carte-volant.focus .lueur { opacity: 1; }
+.carte-volant .dessin {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 1.5rem;
+  height: 22rem;
+  display: flex;
+  justify-content: center;
+}
+.carte-volant .dessin svg { height: 100%; width: auto; overflow: visible; }
+.carte-volant .dessin svg .trait { fill: none; stroke: var(--t3); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: stroke 200ms linear; }
+.carte-volant .dessin svg .trait-fin { fill: none; stroke: var(--t3); stroke-width: 1.2; opacity: 0.8; transition: stroke 200ms linear; }
+.carte-volant .dessin svg .point { fill: var(--t3); transition: fill 200ms linear; }
+.carte-volant.focus .dessin svg .trait { stroke: var(--cyan); filter: drop-shadow(0 0 6px rgba(56,232,255,0.8)); }
+.carte-volant.focus .dessin svg .trait-fin { stroke: #9FF4FF; }
+.carte-volant.focus .dessin svg .point { fill: #BFF8FF; }
+.carte-volant .legende {
+  position: absolute;
+  left: 2.4rem;
+  right: 2.4rem;
+  bottom: 2.2rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.carte-volant .nom-volant {
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 2.6rem;
+  line-height: 1;
+}
+.carte-volant .type-volant {
+  margin-top: 0.6rem;
+  font-weight: 600;
+  font-stretch: 112%;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.95rem;
+  color: var(--t2);
+}
+.carte-volant .etiquettes { display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; }
+.etiquette {
+  padding: 0.3rem 0.8rem;
+  border-radius: 99rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-stretch: 112%;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border: 1px solid var(--lisere);
+  color: var(--t2);
+}
+.etiquette.conseil { border-color: rgba(56,232,255,0.55); color: var(--cyan); }
+.etiquette.dernier { border-color: rgba(255,255,255,0.3); color: var(--t1); }
+#panneau-volant .actions {
+  position: absolute;
+  right: 5rem;
+  top: 4.4rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* ===================== É3 — SÉQUENCE DE DÉPART ======================= */
+#ecran-lancement { z-index: 25; }
+#ecran-lancement .fond-sombre {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120rem 60rem at 50% 30%, rgba(5,7,13,0.35), rgba(5,7,13,0.88) 70%);
+}
+#lancement-tete {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 7.5rem;
+  text-align: center;
+}
+#lancement-tete .libelle-petit { color: var(--t2); letter-spacing: 0.4em; }
+#lancement-jeu {
+  margin: 1rem 0 0;
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 4.2rem;
+  line-height: 1;
+}
+#lancement-volant { margin-top: 0.9rem; color: var(--t2); font-size: 1.3rem; }
+#lancement-volant b { color: var(--t1); font-weight: 600; }
+
+/* La rampe des 5 feux (motif générique de départ) */
+#rampe-feux {
+  position: absolute;
+  left: 50%;
+  top: 22.5rem;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2.2rem;
+  padding: 1.6rem 2.6rem;
+  border-radius: 1.6rem;
+  background: linear-gradient(180deg, #0E1424 0%, #070A12 100%);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 1.5rem 3rem rgba(0,0,0,0.6);
+}
+.feu {
+  position: relative;
+  width: 6.2rem;
+  height: 6.2rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, #1B2236 0%, #0B0F1A 70%);
+  box-shadow: inset 0 0.25rem 0.6rem rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.06);
+}
+.feu .allume {                      /* lampe allumée : calque dont on anime l'opacité */
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #FFE2C8 0%, #FFA05C 22%, var(--ambre) 48%, #B23A06 100%);
+  box-shadow: 0 0 1.6rem rgba(255,122,47,0.85), 0 0 5rem rgba(255,122,47,0.45), 0 0 10rem rgba(255,122,47,0.2);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 180ms var(--ease-p2-out), transform 180ms var(--ease-p2-out);
+}
+.feu .reflet-feu {
+  position: absolute;
+  left: 22%;
+  top: 12%;
+  width: 34%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,255,255,0.45), transparent);
+  pointer-events: none;
+}
+.feu[data-etat="ok"] .allume { opacity: 1; transform: scale(1); }
+.feu[data-etat="ignore"] .allume {
+  opacity: 0.75; transform: scale(1);
+  background: radial-gradient(circle at 50% 40%, #FFF3C4 0%, var(--jaune) 45%, #8A6A00 100%);
+  box-shadow: 0 0 1.4rem rgba(255,210,63,0.6), 0 0 4rem rgba(255,210,63,0.25);
+}
+.feu[data-etat="echec"] .allume {
+  opacity: 1; transform: scale(1);
+  background: radial-gradient(circle at 50% 40%, #FFD0D8 0%, var(--rouge) 45%, #7A0A1E 100%);
+  box-shadow: 0 0 1.4rem rgba(255,59,92,0.8), 0 0 4rem rgba(255,59,92,0.3);
+  animation: feu-clignote 0.9s steps(2, jump-none) infinite;
+}
+.feu[data-etat="en_cours"] .allume { opacity: 0.22; transform: scale(1); animation: feu-attente 0.9s var(--ease-sine) infinite alternate; }
+@keyframes feu-clignote { from { opacity: 1; } to { opacity: 0.25; } }
+@keyframes feu-attente { from { opacity: 0.1; } to { opacity: 0.35; } }
+#rampe-feux.extinction .feu .allume { opacity: 0 !important; transition: opacity 90ms linear; animation: none; }
+
+/* La check-list en direct */
+#checklist {
+  position: absolute;
+  left: 50%;
+  top: 34rem;
+  width: 78rem;
+  transform: translateX(-50%);
+  padding: 1.4rem 2.2rem;
+}
+.ligne-etape {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.2rem 1fr auto 6.5rem;
+  align-items: center;
+  gap: 1.4rem;
+  height: 5.2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  will-change: transform;
+}
+.ligne-etape:last-child { border-bottom: none; }
+.ligne-etape .icone { width: 2.6rem; height: 2.6rem; position: relative; }
+.ligne-etape .icone svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ligne-etape .anneau { fill: none; stroke: var(--t3); stroke-width: 2.5; }
+.ligne-etape .arc { fill: none; stroke: var(--cyan); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 22 100; opacity: 0; transform-origin: 50% 50%; }
+.ligne-etape .coche { fill: none; stroke: var(--vert); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 30; stroke-dashoffset: 30; }
+.ligne-etape .croix { fill: none; stroke: var(--rouge); stroke-width: 3.4; stroke-linecap: round; opacity: 0; }
+.ligne-etape .tiret { fill: none; stroke: var(--jaune); stroke-width: 3.4; stroke-linecap: round; opacity: 0; }
+.ligne-etape .titre-etape {
+  font-weight: 600;
+  font-stretch: 108%;
+  font-size: 1.4rem;
+  color: var(--t2);
+  transition: color 200ms linear;
+}
+.ligne-etape .titre-etape small {
+  display: block;
+  margin-top: 0.2rem;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-size: 1.05rem;
+  color: var(--t3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 44rem;
+}
+.ligne-etape .statut {
+  font-weight: 700;
+  font-stretch: 112%;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.9rem;
+  color: var(--t3);
+}
+.ligne-etape .chrono { text-align: right; color: var(--t3); font-size: 1.05rem; }
+/* États d'une ligne */
+.ligne-etape[data-etat="en_cours"] .anneau { stroke: rgba(56,232,255,0.18); }
+.ligne-etape[data-etat="en_cours"] .arc { opacity: 1; animation: tourne 900ms linear infinite; }  /* A14 */
+.ligne-etape[data-etat="en_cours"] .titre-etape { color: var(--t1); }
+.ligne-etape[data-etat="en_cours"] .statut { color: var(--cyan); }
+.ligne-etape[data-etat="en_cours"] .chrono { color: var(--t1); }
+.ligne-etape[data-etat="ok"] .anneau { stroke: rgba(61,255,154,0.35); }
+.ligne-etape[data-etat="ok"] .coche { stroke-dashoffset: 0; transition: stroke-dashoffset 300ms var(--ease-p2-out); }  /* A15 */
+.ligne-etape[data-etat="ok"] .titre-etape { color: var(--t1); }
+.ligne-etape[data-etat="ok"] .statut { color: var(--vert); }
+.ligne-etape[data-etat="echec"] { background: linear-gradient(90deg, rgba(255,59,92,0.16), rgba(255,59,92,0) 80%); }
+.ligne-etape[data-etat="echec"] .anneau { stroke: rgba(255,59,92,0.5); }
+.ligne-etape[data-etat="echec"] .croix { opacity: 1; }
+.ligne-etape[data-etat="echec"] .titre-etape { color: var(--t1); }
+.ligne-etape[data-etat="echec"] .titre-etape small { color: #FFB3C0; }
+.ligne-etape[data-etat="echec"] .statut { color: var(--rouge); }
+.ligne-etape[data-etat="ignore"] .anneau { stroke: rgba(255,210,63,0.4); }
+.ligne-etape[data-etat="ignore"] .tiret { opacity: 1; }
+.ligne-etape[data-etat="ignore"] .statut { color: var(--jaune); }
+@keyframes tourne { to { transform: rotate(360deg); } }
+
+/* Barre d'actions en cas d'échec : Réessayer / Ignorer / Annuler */
+#actions-echec {
+  position: absolute;
+  left: 50%;
+  top: 68.5rem;
+  transform: translateX(-50%) translateY(1rem);
+  display: flex;
+  gap: 1.4rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms linear, transform 300ms var(--ease-expo-out);
+}
+#actions-echec.visible { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+#message-fin {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 68.8rem;
+  text-align: center;
+  font-size: 1.3rem;
+  color: var(--t2);
+  opacity: 0;
+}
+#message-fin.visible { opacity: 1; }
+#lancement-aide { position: absolute; left: 0; right: 0; bottom: 2.6rem; display: flex; justify-content: center; gap: 2rem; }
+
+/* Traînée de lumière ambre (A17) : une bande qui traverse l'écran */
+#trainee {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  width: 140vw;
+  height: 0.5rem;
+  margin-top: -0.25rem;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-140vw);
+  will-change: transform, opacity;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,122,47,0.0) 10%, rgba(255,122,47,0.9) 70%, #FFF1E6 96%, transparent 100%);
+  box-shadow: 0 0 2rem rgba(255,122,47,0.8), 0 0 6rem rgba(255,122,47,0.4);
+}
+
+/* ===================== É4 — EN PISTE (écran statique, sans WebGL) ===== */
+#ecran-piste {
+  z-index: 50;
+  background:
+    radial-gradient(90rem 50rem at 50% 115%, color-mix(in srgb, var(--teinte) 22%, transparent), transparent 70%),
+    linear-gradient(180deg, #05070D 0%, #0B1220 100%);
+}
+#ecran-piste .contenu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22rem;
+  text-align: center;
+}
+#ecran-piste .drapeau {
+  display: inline-flex;
+  gap: 0;
+  margin-bottom: 2.4rem;
+}
+#ecran-piste .drapeau i { width: 1.1rem; height: 1.1rem; display: block; }
+#piste-titre {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 900;
+  font-size: 8.5rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--t1);
+  text-shadow: 0 0 3rem color-mix(in srgb, var(--teinte) 55%, transparent);
+}
+#piste-jeu { margin-top: 1.8rem; font-family: var(--police-titre); font-weight: 600; font-size: 2.2rem; color: var(--t1); }
+#piste-detail { margin-top: 0.8rem; font-size: 1.3rem; color: var(--t2); }
+#piste-chrono { margin-top: 3.2rem; font-size: 3.4rem; color: var(--teinte); font-weight: 500; }
+#piste-chrono-lib { margin-top: 0.5rem; }
+#ecran-piste .actions { margin-top: 4.5rem; display: flex; justify-content: center; gap: 1.6rem; }
+#piste-pastilles { position: absolute; left: 0; right: 0; bottom: 3rem; display: flex; justify-content: center; gap: 2.2rem; }
+
+/* ===================== MENU RÉGLAGES (Tab / Start) ==================== */
+#ecran-menu { z-index: 55; background: rgba(5,7,13,0.72); }
+#panneau-menu {
+  position: absolute;
+  right: 5rem;
+  top: 5rem;
+  bottom: 5rem;
+  width: 46rem;
+  padding: 3.4rem 3rem;
+  transform: translateX(110%);
+  will-change: transform;
+}
+#panneau-menu h2 { margin: 0.5rem 0 2.6rem; font-family: var(--police-titre); font-weight: 800; font-size: 2.6rem; }
+.ligne-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 0.8rem;
+  border-radius: 0.9rem;
+  border: 1px solid transparent;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--t2);
+  cursor: pointer;
+  transition: color 160ms linear;
+}
+.ligne-menu .valeur { font-family: var(--police-mono); font-size: 1rem; color: var(--t3); }
+.ligne-menu.focus { color: var(--t1); border-color: rgba(56,232,255,0.6); background: rgba(56,232,255,0.06); }
+.ligne-menu.focus .valeur { color: var(--cyan); }
+#panneau-menu .pied-menu { position: absolute; left: 3rem; right: 3rem; bottom: 2.6rem; color: var(--t3); font-size: 0.95rem; line-height: 1.5; }
+
+/* Apprentissage des boutons du volant */
+#ecran-apprendre { z-index: 57; background: rgba(5,7,13,0.86); }
+#ecran-apprendre .boite {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 70rem;
+  transform: translate(-50%, -50%);
+  padding: 4rem 4.5rem;
+  text-align: center;
+}
+#apprendre-consigne { margin: 1.4rem 0 0; font-family: var(--police-titre); font-weight: 800; font-size: 3rem; line-height: 1.15; }
+#apprendre-consigne b { color: var(--cyan); }
+#apprendre-detail { margin-top: 1.4rem; color: var(--t2); font-size: 1.2rem; line-height: 1.5; }
+#apprendre-progres { margin-top: 2.2rem; display: flex; justify-content: center; gap: 0.8rem; }
+#apprendre-progres i { width: 2.6rem; height: 4px; border-radius: 4px; background: var(--t3); }
+#apprendre-progres i.fait { background: var(--vert); box-shadow: 0 0 0.6rem rgba(61,255,154,0.6); }
+#apprendre-progres i.actuel { background: var(--cyan); box-shadow: 0 0 0.6rem rgba(56,232,255,0.7); }
+
+/* Zone de notification (UN seul endroit, doc 05 §1.1) */
+#notification {
+  position: fixed;
+  left: 50%;
+  top: 2.6rem;
+  z-index: 90;
+  transform: translate(-50%, -1rem);
+  padding: 0.9rem 1.8rem;
+  border-radius: 99rem;
+  background: rgba(11,18,32,0.92);
+  border: 1px solid var(--lisere);
+  font-size: 1.05rem;
+  color: var(--t1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms linear, transform 300ms var(--ease-expo-out);
+  white-space: nowrap;
+}
+#notification.visible { opacity: 1; transform: translate(-50%, 0); }
+
+
+#ecran-mode { z-index: 21; --marco: #E61E37; }
+#panneau-mode {
+  position: absolute; left: 7rem; right: 7rem; top: 7rem; bottom: 7rem;
+  display: grid; grid-template-columns: 40% 1fr; gap: 4rem;
+  padding: 4rem 5rem; border-radius: 2.2rem; overflow: hidden; will-change: transform;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(230,30,55,0.22) 0 1.5px, transparent 2px) 0 0 / 1.6rem 1.6rem,
+    radial-gradient(60rem 30rem at 85% 0%, rgba(230,30,55,0.16), transparent 70%),
+    linear-gradient(180deg, #131826 0%, #070A12 100%);
+}
+#panneau-mode::before {           /* liseré rouge oblique, façon couverture de manga */
+  content: ""; position: absolute; left: -2rem; top: 0; width: 46rem; height: 0.7rem;
+  background: var(--marco); transform: skewX(-30deg);
+}
+/* --- la case manga de Marco --- */
+#mode-case { position: relative; align-self: start; transform: rotate(-2deg); }
+#mode-case .bandeau {
+  display: inline-flex; align-items: baseline; gap: 1.4rem; padding: 0.6rem 2.4rem 0.6rem 2rem;
+  background: var(--marco); color: #fff; transform: skewX(-12deg); border: 3px solid #000;
+  box-shadow: 0.5rem 0.5rem 0 #000;
+}
+#mode-case .bandeau b { font-family: var(--police-titre); font-weight: 900; font-size: 3.4rem; letter-spacing: 0.02em; transform: skewX(12deg); }
+#mode-case .bandeau span { font-family: var(--police-ui); font-weight: 600; font-size: 1.15rem; letter-spacing: 0.18em; transform: skewX(12deg); }
+#mode-case .cadre {
+  position: relative; margin-top: 1.6rem; width: 100%; aspect-ratio: 1 / 1; max-height: 34rem;
+  border: 0.55rem solid #000; outline: 0.35rem solid #fff; box-shadow: 1.1rem 1.1rem 0 rgba(0,0,0,0.85);
+  clip-path: polygon(3% 0, 100% 0, 97% 100%, 0 100%); overflow: hidden;
+  background: repeating-conic-gradient(from 0deg at 50% 55%, #f7efdc 0deg 5deg, #efe3c6 5deg 7deg, #f7efdc 7deg 12deg, rgba(230,30,55,0.35) 12deg 13deg);
+}
+#mode-case .cadre img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; image-rendering: auto; }
+#mode-case .cadre .radio {
+  position: absolute; right: 1.2rem; top: 1.2rem; padding: 0.3rem 1rem; background: #000; color: #fff;
+  font-family: var(--police-mono); font-size: 1rem; letter-spacing: 0.15em; border-radius: 0.3rem;
+}
+#mode-case .cadre .radio i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--marco); margin-right: 0.6rem; animation: respire-lancer 0.7s infinite alternate; }
+/* --- la bulle de dialogue (karaoké) --- */
+#mode-bulle {
+  position: relative; margin-top: 2.4rem; padding: 1.8rem 2.2rem; background: #fff; color: #111;
+  border: 0.4rem solid #000; border-radius: 2.4rem; box-shadow: 0.7rem 0.7rem 0 rgba(0,0,0,0.8);
+  font-family: var(--police-ui); text-transform: none; font-weight: 700; font-size: 1.75rem; line-height: 1.35;
+  transform: rotate(1deg); min-height: 9rem;
+}
+#mode-bulle::before {               /* la queue de la bulle, vers Marco */
+  content: ""; position: absolute; left: 4rem; top: -2.3rem; border: 1.3rem solid transparent;
+  border-bottom: 2.1rem solid #000; border-top: 0;
+}
+#mode-bulle::after { content: ""; position: absolute; left: 4.45rem; top: -1.5rem; border: 0.85rem solid transparent; border-bottom: 1.5rem solid #fff; border-top: 0; }
+#mode-bulle-texte .mot { color: #A3A8B0; transition: color 120ms linear; padding: 0 0.15rem; border-radius: 0.3rem; }
+#mode-bulle-texte .mot.dit { color: #111; }
+#mode-bulle-texte .mot.en-cours { color: #111; background: #FFD400; box-shadow: 0 0 0 0.15rem #FFD400; }
+/* --- la colonne de droite --- */
+#mode-droite { display: flex; flex-direction: column; min-width: 0; }
+#mode-droite .sur-titre { font-family: var(--police-mono); color: var(--marco); letter-spacing: 0.3em; font-size: 1.1rem; }
+#mode-droite h2 { margin: 0.6rem 0 0; font-family: var(--police-titre); font-weight: 900; font-size: 5.2rem; line-height: 0.95; letter-spacing: -0.02em; }
+#mode-droite h2 em { font-style: normal; color: var(--marco); text-shadow: 0.35rem 0.35rem 0 #000; }
+#mode-chapitre { margin-top: 1.2rem; color: var(--t1); font-size: 1.6rem; font-weight: 600; letter-spacing: 0.1em; }
+.mode-objectif {
+  margin-top: 1.8rem; display: inline-flex; align-items: center; gap: 1.4rem; align-self: flex-start;
+  padding: 0.9rem 2rem; border: 2px solid var(--marco); transform: skewX(-12deg); background: rgba(230,30,55,0.12);
+}
+.mode-objectif > * { transform: skewX(12deg); }
+.mode-objectif span { color: var(--marco); font-family: var(--police-mono); font-size: 1rem; letter-spacing: 0.25em; }
+.mode-objectif b { font-size: 1.6rem; color: #fff; }
+#mode-tuiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; margin-top: 2.6rem; }
+#mode-tuiles .tuile {
+  padding: 1.3rem 1.5rem; background: rgba(255,255,255,0.05); border: 1px solid var(--lisere); border-radius: 1rem;
+  display: flex; flex-direction: column; gap: 0.3rem; clip-path: polygon(0 0, 100% 0, 100% 78%, 88% 100%, 0 100%);
+}
+#mode-tuiles .lib { color: var(--t2); font-size: 1rem; letter-spacing: 0.18em; }
+#mode-tuiles b { font-family: var(--police-mono); font-size: 2.6rem; color: #fff; font-weight: 700; }
+#mode-tuiles .sous { color: var(--t3); font-size: 0.95rem; letter-spacing: 0.12em; }
+#mode-points { margin-top: 2.4rem; display: flex; flex-direction: column; gap: 1rem; }
+#mode-points .titre-pts, #mode-points .vide { color: var(--t2); font-size: 1.05rem; letter-spacing: 0.18em; }
+#mode-points .point { display: grid; grid-template-columns: 14rem 1fr 9rem; align-items: center; gap: 1.4rem; }
+#mode-points .ou { font-weight: 700; font-size: 1.35rem; }
+#mode-points .barre { height: 0.9rem; background: rgba(255,255,255,0.07); border-radius: 1rem; overflow: hidden; }
+#mode-points .barre i { display: block; height: 100%; background: linear-gradient(90deg, #FFD400, var(--marco)); border-radius: 1rem; }
+#mode-points .kmh { font-family: var(--police-mono); color: var(--marco); font-size: 1.3rem; text-align: right; }
+#mode-boutons { margin-top: auto; display: flex; gap: 2rem; align-items: center; padding-top: 2.4rem; }
+#mode-boutons .bouton-lancer.focus { transform: scale(1.05); }
+#mode-boutons .bouton-lancer:not(.focus) { filter: saturate(0.55) brightness(0.8); }
+#mode-boutons .bouton-lancer:not(.focus)::after { opacity: 0; animation: none; }
+
+/* --- É1b : les onglets du mode (Histoire · Coach · À la carte) --- */
+.mode-vue { display: flex; flex-direction: column; min-width: 0; }
+.mode-vue[hidden] { display: none; }
+#mode-onglets { display: flex; gap: 0.6rem; margin-bottom: 2rem; align-items: center; }
+#mode-onglets .onglet {
+  position: relative; padding: 0.75rem 2rem; border: 2px solid var(--lisere); background: rgba(255,255,255,0.04);
+  color: var(--t2); font-family: var(--police-ui); font-weight: 700; font-size: 1.15rem; letter-spacing: 0.18em;
+  text-transform: uppercase; transform: skewX(-12deg); cursor: pointer; transition: color 150ms, background 150ms, border-color 150ms;
+}
+#mode-onglets .onglet.choisi { color: #fff; background: var(--marco); border-color: #000; box-shadow: 0.35rem 0.35rem 0 #000; }
+#mode-onglets .onglet.focus { outline: 2px solid var(--cyan); outline-offset: 3px; }
+#mode-onglets .aide-onglets { margin-left: 1rem; opacity: 0.6; }
+#mode-droite [data-ligne].ligne-focus:not(#mode-onglets):not(#mode-boutons) {
+  background: rgba(56,232,255,0.06); box-shadow: inset 0.35rem 0 0 var(--cyan);
+}
+.mode-reglage { display: flex; align-items: center; gap: 1.6rem; margin-top: 2rem; padding: 1.1rem 1.4rem; border-radius: 1rem; transition: background 150ms; }
+.mode-reglage.colonne { flex-direction: column; align-items: stretch; gap: 1rem; }
+.nom-reglage { min-width: 12rem; color: var(--t2); font-size: 1.1rem; letter-spacing: 0.18em; display: flex; justify-content: space-between; align-items: baseline; }
+.val-reglage { font-family: var(--police-mono); font-size: 2rem; color: #fff; min-width: 4.5rem; text-align: right; }
+.bouton-rond { width: 3.2rem; height: 3.2rem; border-radius: 50%; border: 2px solid var(--lisere); background: rgba(255,255,255,0.05); color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; }
+.bouton-rond:hover { border-color: var(--marco); }
+.barre-reglage { flex: 1; height: 1.1rem; background: rgba(255,255,255,0.07); border-radius: 1rem; overflow: hidden; }
+.barre-reglage i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #FFD400, var(--marco)); border-radius: 1rem; transition: width 160ms var(--ease-p2-out, ease-out); }
+.pilules { display: flex; gap: 1rem; flex-wrap: wrap; }
+.pilule {
+  display: inline-flex; align-items: center; gap: 0.8rem; padding: 0.8rem 1.8rem; border-radius: 0.6rem; transform: skewX(-12deg);
+  border: 2px solid var(--lisere); background: rgba(255,255,255,0.04); color: var(--t1); font-family: var(--police-ui);
+  font-weight: 700; font-size: 1.15rem; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+}
+.pilule.choisi { background: #fff; color: #111; border-color: #000; box-shadow: 0.35rem 0.35rem 0 var(--marco); }
+.cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.case {
+  display: flex; align-items: center; gap: 1rem; padding: 1rem 1.3rem; border-radius: 0.8rem; border: 2px solid var(--lisere);
+  background: rgba(255,255,255,0.03); color: var(--t2); font-family: var(--police-ui); font-weight: 700; font-size: 1.15rem;
+  letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; text-align: left;
+}
+.case i { width: 1.6rem; height: 1.6rem; border: 2px solid var(--t3); border-radius: 0.3rem; flex: none; position: relative; }
+.case.coche { color: #fff; border-color: rgba(230,30,55,0.6); background: rgba(230,30,55,0.10); }
+.case.coche i { background: var(--marco); border-color: var(--marco); }
+.case.coche i::after { content: ""; position: absolute; left: 0.45rem; top: 0.1rem; width: 0.45rem; height: 0.85rem; border: solid #fff; border-width: 0 0.22rem 0.22rem 0; transform: rotate(45deg); }
+.case.focus { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.ciel {
+  --ciel: 0.5; height: 4.2rem; border-radius: 1rem; display: flex; align-items: center; padding: 0 1.2rem;
+  background: linear-gradient(90deg, #2B2F5C 0%, #F29A63 8%, #7CC4F2 30%, #8FD0FF 55%, #F7A85E 80%, #3A2C55 100%);
+  position: relative; overflow: hidden;
+}
+.ciel input[type=range] { width: 100%; appearance: none; background: transparent; height: 4rem; cursor: pointer; }
+.ciel input[type=range]::-webkit-slider-runnable-track { height: 0.5rem; background: rgba(0,0,0,0.35); border-radius: 1rem; }
+.ciel input[type=range]::-webkit-slider-thumb {
+  appearance: none; width: 2.6rem; height: 2.6rem; margin-top: -1.05rem; border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #FFF6C8, #FFD400 55%, #FF9A2F); border: 3px solid #000; box-shadow: 0 0 1.2rem rgba(255,212,0,0.8);
+}
+.graduations { display: flex; justify-content: space-between; color: var(--t3); font-family: var(--police-mono); font-size: 0.95rem; padding: 0 0.4rem; }
+.ico { width: 1.6rem; height: 1.6rem; display: inline-block; border-radius: 50%; transform: skewX(12deg); }
+.ico-soleil { background: radial-gradient(circle, #FFD400 45%, transparent 47%), conic-gradient(#FFD400 0 10deg, transparent 10deg 45deg, #FFD400 45deg 55deg, transparent 55deg 90deg, #FFD400 90deg 100deg, transparent 100deg 135deg, #FFD400 135deg 145deg, transparent 145deg 180deg, #FFD400 180deg 190deg, transparent 190deg 225deg, #FFD400 225deg 235deg, transparent 235deg 270deg, #FFD400 270deg 280deg, transparent 280deg 315deg, #FFD400 315deg 325deg, transparent 325deg); }
+.ico-nuages { border-radius: 1rem 1rem 0.4rem 0.4rem; background: radial-gradient(circle at 35% 60%, #C9D3E6 38%, transparent 40%), radial-gradient(circle at 65% 45%, #E6ECF7 42%, transparent 44%); }
+.ico-pluie { border-radius: 0.3rem; background: repeating-linear-gradient(110deg, #6FB7FF 0 2px, transparent 2px 6px); }
+.pilule.choisi .ico-nuages { background: radial-gradient(circle at 35% 60%, #7A8499 38%, transparent 40%), radial-gradient(circle at 65% 45%, #99A3B8 42%, transparent 44%); }
+.note-carte { margin-top: 2rem; color: var(--t3); font-size: 1.05rem; letter-spacing: 0.08em; text-transform: none; }
+
+
+#ecran-mode { --marco-texte: #FF5A6E; }                       /* rouge lisible pour les petits textes (contraste ≥ 4,5:1) */
+#mode-droite .sur-titre, .mode-objectif span, #mode-points .kmh { color: var(--marco-texte); }
+#mode-tuiles .sous, .note-carte, .graduations { color: var(--t2); font-size: 1.05rem; }
+#mode-boutons .bouton-lancer:not(.focus) { filter: none; opacity: 0.78; transform: scale(0.97); }
+#mode-bulle-texte .mot { color: #7C838E; }
+#mode-bulle-texte .mot.en-cours { transition: none; color: #111; font-weight: 800; }
+#mode-points::before { content: "Où tu perds du temps"; color: var(--t2); font-size: 1.05rem; letter-spacing: 0.18em; text-transform: uppercase; }
+#mode-colonne { display: flex; flex-direction: column; }
+#mode-bulle { margin-top: 2.4rem; }   /* la bulle reste sous Marco (la queue le désigne) */
+html.mouvement-reduit #mode-case .cadre .radio i { animation: none; opacity: 1; }
+html.mouvement-reduit #mode-bulle-texte .mot { transition: none; }

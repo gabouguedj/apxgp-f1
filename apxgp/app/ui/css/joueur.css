@@ -1,0 +1,10 @@
+
+#mode-joueur { margin-left: auto; display: flex; align-items: center; gap: .8rem; padding: .35rem 1.4rem .35rem .4rem; border: 1px solid rgba(255,255,255,.22); border-radius: 99rem; background: rgba(255,210,63,.14); color: #fff; font: 700 1.25rem var(--police-texte, inherit); cursor: pointer; }
+#mode-joueur[hidden] { display: none; } #mode-joueur img { width: 2.6rem; height: 2.6rem; border-radius: 50%; } #mode-joueur:hover { border-color: var(--jaune); }
+#mode-joueur:not([hidden]) ~ #mode-videos { margin-left: 0; }
+.jo-voile { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; background: rgba(5,7,13,.86); }
+.jo-boite { display: grid; gap: 2.4rem; justify-items: center; } .jo-boite h2 { margin: 0; font-size: 3rem; color: var(--t1); } .jo-rangee { display: flex; gap: 2.4rem; }
+.jo-carte { width: 28rem; padding: 2rem; display: grid; gap: .9rem; justify-items: center; border: 2px solid rgba(255,255,255,.16); border-radius: 2rem; background: var(--fond2); color: var(--t1); font-family: inherit; cursor: pointer; transition: transform .15s; }
+.jo-carte:hover { transform: translateY(-.4rem); border-color: var(--cyan); } .jo-actif { border-color: var(--jaune); } .jo-carte img { width: 17rem; height: 17rem; border-radius: 1.6rem; } .jo-carte b { font-size: 2.6rem; } .jo-carte em { font-style: normal; font-size: 1.35rem; color: var(--t2); }
+.jo-stats { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; } .jo-stats span { padding: .7rem .3rem; display: grid; justify-items: center; border-radius: 1rem; background: rgba(255,255,255,.06); } .jo-stats small { font-size: 1.1rem; color: var(--t2); } .jo-stats strong { font-size: 1.7rem; }
+.jo-choix { padding: .7rem 1.8rem; border-radius: 99rem; background: var(--cyan); color: #05070D; font-weight: 700; font-size: 1.35rem; } .jo-actif .jo-choix { background: var(--jaune); } .jo-dit { margin: 0; max-width: 60rem; text-align: center; font-size: 1.5rem; color: var(--t2); } .jo-attend .jo-rangee { opacity: .35; pointer-events: none; } .jo-attend .jo-dit { color: var(--jaune); }

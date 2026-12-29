@@ -1,0 +1,20 @@
+| circuit | freinage | trajectoire | vitesse | rapports | gaz | phrases sans voix | ENCHAINEMENTS | BOITE |
+|---|---|---|---|---|---|---|---|---|
+| austin | 95 | 90 | 100 | 97 | 92 | 12 sur 1275 | non | non |
+| brands_hatch | 99 | 93 | 100 | 98 | 95 | 21 sur 1278 | non | non |
+| donington | 100 | 95 | 100 | 98 | 95 | 9 sur 1262 | non | non |
+| fuji | 97 | 92 | 100 | 99 | 90 | 15 sur 1275 | non | non |
+| imola | 94 | 94 | 100 | 100 | 84 | 0 sur 1458 | oui | oui |
+| kyalami | 100 | 95 | 100 | 99 | 87 | 25 sur 1272 | non | non |
+| laguna_seca | 97 | 92 | 100 | 98 | 96 | 19 sur 1272 | non | non |
+| monza | 100 | 94 | 100 | 97 | 97 | 0 sur 1444 | oui | oui |
+| mount_panorama | 100 | 93 | 100 | 96 | 92 | 9 sur 1257 | non | non |
+| nurburgring_gp | 98 | 89 | 100 | 97 | 88 | 13 sur 1281 | non | non |
+| oulton_park | 97 | 84 | 100 | 94 | 91 | 11 sur 1266 | non | non |
+| paul_ricard | 94 | 92 | 100 | 99 | 93 | 17 sur 1269 | non | non |
+| red_bull_ring | 99 | 89 | 100 | 98 | 97 | 13 sur 1269 | non | non |
+| road_atlanta | 88 | 93 | 100 | 89 | 96 | 7 sur 1252 | non | non |
+| sebring | 95 | 97 | 100 | 100 | 96 | 10 sur 1280 | non | non |
+| spa | 90 | 91 | 100 | 98 | 94 | 20 sur 1278 | non | non |
+| suzuka | 82 | 83 | 100 | 98 | 87 | 4 sur 1277 | non | non |
+| watkins_glen | 97 | 92 | 100 | 100 | 96 | 21 sur 1269 | non | non |

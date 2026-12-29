@@ -1,0 +1,138 @@
+
+#mode-carnet { margin-top: 2.2rem; }
+#mode-carnet .titre-carnet { color: var(--t2); font-size: 1.05rem; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 1rem; }
+#mode-carnet .tickets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin: 0 1.1rem 0 0.5rem; }
+#mode-carnet .ticket {
+  position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 1.2rem; row-gap: 0.7rem;
+  padding: 1rem 1.5rem 1.1rem; background: rgba(255,255,255,0.05); border: 1px solid var(--lisere);
+  transform: skewX(-12deg);
+}
+#mode-carnet .ticket > * { transform: skewX(12deg); }
+#mode-carnet .ticket .num {
+  grid-row: 1 / span 2; align-self: center; font-family: var(--police-titre); font-weight: 900; font-size: 3.4rem; line-height: 1;
+  color: transparent; -webkit-text-stroke: 2px var(--t3);
+}
+#mode-carnet .ticket .txt { display: flex; flex-direction: column; min-width: 0; }
+#mode-carnet .ticket .txt b { color: var(--t1); font-size: 1.35rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#mode-carnet .ticket .obj { color: var(--t2); font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#mode-carnet .ticket .meds { display: flex; gap: 0.7rem; }
+#mode-carnet .ticket.en-cours { border: 2px solid var(--marco); background: rgba(230,30,55,0.12); }
+#mode-carnet .ticket.en-cours .num { color: var(--marco); -webkit-text-stroke: 0; text-shadow: 0.25rem 0.25rem 0 #000; }
+#mode-carnet .ticket.ferme { opacity: 0.42; }
+#mode-carnet .ticket.ferme .num { -webkit-text-stroke-color: var(--t3); }
+
+/* --- les médailles : vides = anneau ; gagnées = métal poli --- */
+.med, kp-medaille {
+  display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.22); color: var(--t3); font: 700 1.1rem var(--police-ui); font-style: normal;
+}
+.med.secrete { border-style: dashed; }
+.med.gagnee { border: 0; box-shadow: inset 0 -0.25rem 0 rgba(0,0,0,0.28), 0 0 0 2px #000, 0 0.25rem 0.9rem rgba(0,0,0,0.5); position: relative; overflow: hidden; }
+.med.gagnee::after {                    /* reflet fixe en haut à gauche */
+  content: ""; position: absolute; left: 18%; top: 12%; width: 34%; height: 22%; border-radius: 50%; background: rgba(255,255,255,0.75); filter: blur(1px);
+}
+.med-bronze.gagnee { background: radial-gradient(circle at 35% 30%, #FFB27A, #C8692F 55%, #7A3A14); }
+.med-argent.gagnee { background: radial-gradient(circle at 35% 30%, #FFFFFF, #B9C6D6 55%, #6E7E93); }
+.med-or.gagnee     { background: radial-gradient(circle at 35% 30%, #FFF0A0, #FFC21A 55%, #B07800); }
+.med-marco.gagnee  { background: radial-gradient(circle at 35% 30%, #FF8A98, #FF2D55 55%, #8E0F25); color: #fff; }
+.med-marco.gagnee::before { content: "M"; position: relative; z-index: 1; font: 900 1rem var(--police-titre); }
+
+/* --- la grande médaille qui vole (calque décoratif : ne prend jamais un clic) --- */
+kp-medaille { position: fixed; z-index: 9000; pointer-events: none; margin: 0; transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px #000, 0 0 2.4rem rgba(255,210,63,0.55) !important; }
+kp-medaille::before { content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: 2;
+  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.9) 50%, transparent 65%); background-size: 260% 100%;
+  animation: kp-reflet 900ms 450ms cubic-bezier(.4,0,.2,1) both; }
+@keyframes kp-reflet { from { background-position: 130% 0; } to { background-position: -130% 0; } }
+kp-eclat { position: fixed; z-index: 8999; pointer-events: none; border-radius: 0.15rem; transform: translate(-50%, -50%) rotate(45deg); }
+#mode-carnet .ticket.vient-de-gagner { animation: kp-lueur 1.6s ease-out 1; }
+@keyframes kp-lueur { 0% { box-shadow: 0 0 0 0 rgba(255,210,63,0.0); } 25% { box-shadow: 0 0 2.2rem 0.3rem rgba(255,210,63,0.45); } 100% { box-shadow: 0 0 0 0 rgba(255,210,63,0); } }
+.mouvement-reduit #mode-carnet .ticket.vient-de-gagner { animation: none; }
+@media (prefers-reduced-motion: reduce) { #mode-carnet .ticket.vient-de-gagner, kp-medaille::before { animation: none; } }
+
+
+#panneau-mode.large { grid-template-columns: 1fr; }
+#panneau-mode.large #mode-colonne { display: none; }
+#ecran-mode .n1 { --cn: #3DFF9A; } #ecran-mode .n2 { --cn: #B4F27A; } #ecran-mode .n3 { --cn: #FFB03A; } #ecran-mode .n4 { --cn: #FF6B7C; } #ecran-mode .nr { --cn: #9AA8C7; }
+.comp-haut { display: flex; align-items: center; justify-content: space-between; gap: 3rem; }
+#mode-droite .comp-haut h2 { font-size: 3.4rem; line-height: 1; }
+#comp-tete { display: flex; align-items: center; gap: 2.6rem; text-transform: none; }
+#comp-tete .gen { display: flex; align-items: center; gap: 1.1rem; }
+#comp-tete .gen b { font: 900 6rem/0.9 var(--police-titre); color: var(--cn); }
+#comp-tete .lib { color: var(--t2); font-size: 1.15rem; line-height: 1.15; }
+#comp-tete .part { display: flex; flex-direction: column; gap: 0.2rem; padding-left: 1.6rem; border-left: 1px solid var(--lisere); }
+#comp-tete .part b { font: 700 2.4rem/1.1 var(--police-mono); color: var(--cn, #fff); }
+.tend { font-family: var(--police-mono); font-weight: 700; color: var(--t2); white-space: nowrap; } .tend.plus { color: #3DFF9A; } .tend.moins { color: #FF6B7C; }
+#comp-tete .part .tend { font-size: 2.1rem; line-height: 1.26; }
+#comp-tete .niv { width: 25rem; display: flex; flex-direction: column; gap: 0.45rem; padding-left: 1.6rem; border-left: 1px solid var(--lisere); }
+#comp-tete .l1 { display: flex; justify-content: space-between; align-items: baseline; font-size: 1.25rem; color: var(--t1); } #comp-tete .l1 b { color: #FFD400; font-size: 1.45rem; }
+#comp-tete .jx { height: 0.8rem; border-radius: 1rem; background: rgba(255,255,255,0.09); overflow: hidden; } #comp-tete .jx i { display: block; height: 100%; background: #FFD400; border-radius: 1rem; }
+#comp-tete .l2 { color: var(--t2); font: 500 1.05rem var(--police-mono); text-align: right; }
+#mode-competences { text-transform: none; min-height: 0; }
+#mode-competences .vide { color: var(--t2); font-size: 1.4rem; margin-top: 2rem; }
+#mode-competences .circuits { display: flex; gap: 1.2rem; margin: 1.6rem 0 0; padding: 0.5rem 1rem; overflow: hidden; }
+#mode-competences .circ { flex: 0 0 auto; min-width: 29rem; display: flex; align-items: center; gap: 1.2rem; padding: 0.8rem 1.8rem; background: rgba(255,255,255,0.05); border: 2px solid var(--lisere); transform: skewX(-12deg); cursor: pointer; }
+#mode-competences .circ > * { transform: skewX(12deg); }
+#mode-competences .circ:hover { background: rgba(255,255,255,0.10); }
+#mode-competences .circ.choisi { border-color: var(--marco); background: rgba(230,30,55,0.16); }
+#mode-competences .ligne-focus .circ.choisi { box-shadow: 0 0 0 2px var(--cyan); }
+#mode-competences .nc { font: 900 2.6rem/1 var(--police-titre); color: var(--cn); min-width: 4.4rem; text-align: center; }
+#mode-competences .tx { display: flex; flex-direction: column; gap: 0.1rem; white-space: nowrap; } #mode-competences .tx b { font-size: 1.4rem; color: var(--t1); } #mode-competences .tx > span { color: var(--t2); font-size: 1.15rem; }
+#mode-competences .comp-corps { display: grid; grid-template-columns: 1fr 45rem; gap: 2rem; margin-top: 1.2rem; }
+#mode-competences .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+#mode-competences .phases.sans { display: flex; align-items: center; justify-content: center; height: 39rem; box-sizing: border-box; background: rgba(255,255,255,0.03); border: 1px dashed var(--lisere); }
+#mode-competences .phases.sans p { font-size: 1.5rem; line-height: 1.6; color: var(--t2); text-align: center; } #mode-competences .phases.sans b { color: var(--t1); font-size: 1.9rem; }
+#mode-competences .phase { background: rgba(255,255,255,0.04); border: 1px solid var(--lisere); padding: 1rem 1.2rem 1.2rem; display: flex; flex-direction: column; min-width: 0; }
+#mode-competences .nom-phase { font: 900 1.9rem/1.1 var(--police-titre); color: var(--t1); text-align: center; text-transform: uppercase; }
+#mode-competences .dessin { display: flex; justify-content: center; margin-bottom: 0.5rem; } #mode-competences .dessin svg { width: 20rem; height: auto; }
+#mode-competences .suj { display: flex; align-items: baseline; gap: 0.8rem; height: 1.95rem; white-space: nowrap; } #mode-competences .suj b { font-size: 1.25rem; color: var(--t1); } #mode-competences .suj span { color: var(--t2); font-size: 1.05rem; flex: 1; } #mode-competences .suj em { font: 700 1.4rem var(--police-mono); color: var(--cn); }
+#mode-competences .compte { margin: 0.5rem 0 0; padding-top: 0.5rem; border-top: 1px solid var(--lisere); color: var(--t2); font-size: 1.1rem; line-height: 1.35; text-align: center; white-space: nowrap; } #mode-competences .compte b { color: var(--t1); }
+#mode-competences .allure { margin-top: 0.7rem; } #mode-competences .allure .j { display: flex; height: 0.8rem; border-radius: 0.3rem; overflow: hidden; }
+#mode-competences .allure .lent { background: #FFB03A; } #mode-competences .allure .juste { background: #3DFF9A; } #mode-competences .allure .vite { background: #FF6B7C; }
+#mode-competences .allure .mots { display: flex; justify-content: space-between; margin-top: 0.45rem; font-size: 1.05rem; font-weight: 600; white-space: nowrap; } #mode-competences .c-lent { color: #FFB03A; } #mode-competences .c-juste { color: #3DFF9A; } #mode-competences .c-vite { color: #FF6B7C; }
+#mode-competences .bloc-tours { background: rgba(255,255,255,0.04); border: 1px solid var(--lisere); padding: 1rem 1.4rem; display: flex; flex-direction: column; height: 40.6rem; box-sizing: border-box; min-width: 0; }
+#mode-competences .bloc-tours-titre { display: flex; flex-direction: column; gap: 0.25rem; color: var(--t2); font-size: 1.15rem; } #mode-competences .bloc-tours-titre b { font: 900 1.6rem/1.2 var(--police-titre); color: var(--t1); } #mode-competences .bloc-tours-titre em { font-style: normal; font-weight: 700; color: var(--t1); }
+#mode-competences .courbe { display: flex; gap: 0.8rem; margin-top: 0.9rem; height: 6.4rem; flex: none; } #mode-competences .axe-c { display: flex; flex-direction: column; justify-content: space-between; color: var(--t2); font: 500 1rem var(--police-mono); }
+#mode-competences .courbe svg { flex: 1; min-width: 0; height: 100%; background: rgba(0,0,0,0.25); } #mode-competences .courbe polyline { fill: none; stroke: var(--cyan); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+#mode-competences .leg-c { color: var(--t2); font-size: 1rem; margin-top: 0.3rem; }
+#mode-competences .tours-tete, #mode-competences .tour { display: grid; grid-template-columns: 8.6rem 8.4rem 3.6rem 5rem 4.8rem 1fr; gap: 0.6rem; align-items: center; }
+#mode-competences .tours-tete { color: var(--t2); font-size: 1.05rem; padding: 0.9rem 0.8rem 0.4rem 0.6rem; border-bottom: 1px solid var(--lisere); } #mode-competences .tours-tete span:nth-child(n+3):nth-child(-n+5) { text-align: center; }
+#mode-competences .tours-liste { overflow-y: auto; min-height: 0; flex: 1; scrollbar-width: thin; scrollbar-color: var(--t3) transparent; }
+#mode-competences .tour { padding: 0.42rem 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 1.15rem; color: var(--t2); } #mode-competences .tour b { font: 700 1.35rem var(--police-mono); color: var(--t1); }
+#mode-competences .tour .no { font: 700 1.4rem var(--police-mono); color: var(--cn); text-align: center; } #mode-competences .tour .pt { font: 500 1.2rem var(--police-mono); text-align: center; } #mode-competences .tour .ec { font-variant-numeric: tabular-nums; white-space: nowrap; }
+#mode-competences .tour .qd { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#mode-competences .tour.record { background: rgba(255,212,0,0.12); } #mode-competences .tour.record b, #mode-competences .tour.record .ec { color: #FFD400; font-weight: 700; } #mode-competences .tour.nul b { color: var(--t2); font-weight: 500; }
+#panneau-mode.large #mode-boutons { padding-top: 1.4rem; } #panneau-mode.large #mode-onglets { margin-bottom: 1.4rem; }
+
+
+#mode-entrainements { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; margin: 1.8rem 1.1rem 1.4rem 0.5rem; }
+#mode-entrainements .entr { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.2rem; padding: 1.1rem 1.6rem;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--lisere); transform: skewX(-12deg); cursor: pointer;
+  transition: border-color var(--d-focus) var(--ease-focus), background var(--d-focus) var(--ease-focus); }
+#mode-entrainements .entr > * { transform: skewX(12deg); }
+#mode-entrainements .num { font: 900 3rem/1 var(--police-titre); color: transparent; -webkit-text-stroke: 2px var(--t3); min-width: 2.6rem; text-align: center; }
+#mode-entrainements .txt { display: flex; flex-direction: column; min-width: 0; }
+#mode-entrainements .txt b { color: var(--t1); font-size: 1.45rem; }
+#mode-entrainements .obj { color: var(--t2); font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#mode-entrainements .entr.choisi { border: 2px solid var(--marco); background: rgba(230,30,55,0.12); }
+#mode-entrainements .entr.choisi .num { color: var(--marco); -webkit-text-stroke: 0; }
+#mode-entrainements .entr.focus { box-shadow: 0 0 0 2px #fff inset; }
+#mode-bouton-normal[hidden] { display: none !important; }
+
+
+#question-quitter { position: fixed; inset: 0; z-index: 9500; display: flex; align-items: center; justify-content: center; background: rgba(5,7,13,0.78); }
+#question-quitter[hidden] { display: none; }
+#question-quitter .boite-quitter { padding: 3.4rem 5rem; background: linear-gradient(180deg, #131826, #070A12); border: 1px solid var(--lisere); border-top: 0.5rem solid #E61E37; border-radius: 1.4rem; text-align: center; }
+#question-quitter h2 { margin: 0 0 2.6rem; font: 900 3rem/1.1 var(--police-titre); color: var(--t1); }
+#question-quitter .choix-quitter { display: flex; gap: 2rem; justify-content: center; }
+#question-quitter .bouton { min-width: 13rem; justify-content: center; font-size: 1.5rem; cursor: pointer; }
+
+.pilule.bientot, .case.bientot { opacity: 0.45; cursor: default; border-style: dashed; }
+.bientot small { margin-left: 0.8rem; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.04em; text-transform: none; color: var(--jaune, #FFD23F); }
+.cliquable { pointer-events: auto; cursor: pointer; } .cliquable:hover { color: var(--t1); } .cliquable:hover .touche { border-color: var(--cyan); color: var(--cyan); }
+#fermer-menu { position: absolute; right: 2.4rem; top: 2.4rem; }
+.barre-reglage.curseur { position: relative; overflow: visible; cursor: pointer; touch-action: none; } .barre-reglage.curseur::before { content: ""; position: absolute; inset: -1rem 0; }
+.barre-reglage.curseur s { position: absolute; top: 50%; width: 2.2rem; height: 2.2rem; margin: -1.1rem 0 0 -1.1rem; border-radius: 50%; background: #fff; border: 0.3rem solid #E61E37; box-sizing: border-box; box-shadow: 0 0 0 2px #000; }
+#mode-carnet .ticket { cursor: pointer; } #mode-carnet .ticket:not(.ferme):hover { border-color: var(--cyan); }
+[data-vue="histoire"] #mode-tuiles { margin-top: 1.8rem; } [data-vue="histoire"] #mode-points { margin-top: 1.6rem; gap: 0.7rem; }
+.choix-apprendre { display: flex; gap: 1.6rem; justify-content: center; margin-top: 2.4rem; }

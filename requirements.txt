@@ -1,0 +1,12 @@
+# Versions essayées ensemble (Windows 11, Python 3.12). Ne pas les changer sans raison.
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+pillow==13.0.0
+protobuf==7.37.1
+comtypes==1.5.0
+pywin32==312
+piper-tts==1.9.2
+winrt-runtime==4.2.1
+psutil==7.2.2
+pywebview==6.2.1

@@ -1,0 +1,3 @@
+/* Version partagée : le bouton de l'aventure, gris et sans effet. */
+#aventure-grisee { font: inherit; background: transparent; border: 1px dashed rgba(200, 208, 224, .28); border-radius: .6rem; color: rgba(200, 208, 224, .62); padding: .55rem 1.1rem; margin-left: .6rem; cursor: not-allowed; filter: grayscale(1); white-space: nowrap; }
+#aventure-grisee small { display: inline-block; margin-left: .5rem; padding: .05rem .5rem; border-radius: 1rem; background: rgba(200, 208, 224, .14); font-size: .78em; }

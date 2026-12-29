@@ -1,0 +1,9 @@
+﻿Sons et musique téléchargés par deploy/TELECHARGER_AUDIO.ps1 le 16/11/2026 15:56
+
+- kenney\ui-audio\          : Kenney « UI Audio », licence CC0 1.0 (voir LICENSE.txt du dossier)
+                              source : https://github.com/Calinou/kenney-ui-audio
+- kenney\interface-sounds\  : Kenney « Interface Sounds », licence CC0 1.0 (voir LICENSE.txt du dossier)
+                              source : https://github.com/Calinou/kenney-interface-sounds
+- intro.mp3                 : « Darkness Road (+Remeke) » de MintoDog, licence CC0 (lue sur la page)
+                              source : https://opengameart.org/node/146474
+CC0 = domaine public : aucune mention n'est obligatoire. On la garde par politesse.

@@ -1,0 +1,9 @@
+{
+ "garder_souris_hors_barre": true,
+ "bas_px": 3,
+ "remontee_px": 8,
+ "secondes_montrer": 2.0,
+ "glisse_s": 0.12,
+ "bord_s": 0.05,
+ "fermeture_s": 0.4
+}

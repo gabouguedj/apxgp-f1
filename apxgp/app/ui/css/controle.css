@@ -1,0 +1,42 @@
+
+
+/* un bouton caché doit l'être vraiment (la page Carrière montrait « Continuer la saison » avant de savoir laquelle) */
+#mode-bouton-marco[hidden] { display: none; }
+/* l'attente : au milieu, lisible */
+#saison > .vide, #mode-competences > .vide, #stats-chapitres > .vide, #mode-points > .vide { padding: 3rem 1rem; font-size: 1.7rem; color: #C6D0E6; text-align: center; } #saison > .vide, #mode-competences > .vide { padding-top: 16rem; }
+
+/* ---------------------------------------------------------------- COACH : les cases. « .coche » (page Entraînement) débordait jusqu'ici et cassait les six cases */
+[data-vue="coach"] .case.coche { display: flex; width: auto; height: auto; place-items: normal; } [data-vue="coach"] .case { min-height: 5.6rem; border-radius: 0.8rem; border-width: 2px; text-transform: none; font-size: 1.6rem; } [data-vue="coach"] .case i { width: 2.2rem; height: 2.2rem; } [data-vue="coach"] .case.coche i::after { left: 0.65rem; top: 0.2rem; width: 0.55rem; height: 1.1rem; }
+[data-vue="coach"] .pilule, [data-vue="carte"] .pilule { font-size: 1.5rem; } .dit-reglage { margin-left: 2rem; font-size: 1.45rem; line-height: 1.3; color: #C6D0E6; } #mode-droite .mode-vue .nom-reglage { font-size: 1.6rem; } #mode-droite .sur-titre { font-size: 1.35rem; letter-spacing: 0.06em; }
+#mode-bulle-texte { color: #111; } #mode-case .bandeau span { font-size: 1.3rem; } #mode-case .radio { font-size: 1.2rem; }
+/* À LA CARTE : une heure toutes les trois heures (dans index.html), donc sous le bon endroit du curseur */
+[data-vue="carte"] .graduations { font-size: 1.4rem; }
+
+/* ---------------------------------------------------------------- STATISTIQUES */
+.chap.sais { grid-template-columns: 3.4rem minmax(0, 1fr) 15rem 3rem 17rem 11.4rem; padding: 1.1rem 1.4rem; } .chap .tx b { font-size: 1.6rem; } .chap .tx span { font-size: 1.4rem; } .chap .mi { font-size: 1.4rem; color: #C6D0E6; white-space: nowrap; } .chap .mi b { font: 700 1.8rem var(--police-mono); } .chap .mi b.oui { color: var(--oui); } .chap .mi b.non { color: var(--non); }
+.chap .revenir { font-size: 1.4rem; } .chap .etat { font-size: 1.4rem; }
+#mode-points .bn-dit { margin: -0.6rem 0 0; font-size: 1.35rem; line-height: 1.3; color: #C6D0E6; } #mode-points small { font-size: 1.35rem; color: #C6D0E6; } #mode-points h4 { font-size: 1.4rem; color: #C6D0E6; } #carte-r .r-t { font-size: 1.4rem; color: #C6D0E6; }
+
+/* ---------------------------------------------------------------- COMPÉTENCES : tous les circuits tiennent dans la bande, et rien sous 15 px */
+#mode-competences .circuits { gap: 0.9rem; } #mode-competences .circ { flex: 1 1 0; min-width: 18.4rem; gap: 0.9rem; padding: 0.8rem 0.9rem; } #mode-competences .circ .nc { font-size: 2.1rem; min-width: 3.4rem; } #mode-competences .circ .tx { min-width: 0; }
+#mode-competences .circ .tx b { font-size: 1.3rem; letter-spacing: -0.01em; white-space: nowrap; } #mode-competences .circ .tx span { font-size: 1.25rem; color: #C6D0E6; white-space: nowrap; }
+#mode-competences .circuits.deborde { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3rem, #000 calc(100% - 3rem), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 3rem, #000 calc(100% - 3rem), transparent 100%); }
+#comp-tete .lib { font-size: 1.3rem; color: #C6D0E6; } #comp-tete .niv { width: 29rem; } #comp-tete .l1 { font-size: 1.4rem; } #comp-tete .l1 b { font-size: 1.6rem; } #comp-tete .l2 { display: flex; justify-content: space-between; font: 500 1.3rem var(--police-texte, inherit); color: #C6D0E6; } #comp-tete .l2 b { color: #fff; } #comp-tete { gap: 2rem; }
+#comp-chapitres:empty { display: none; } #comp-chapitres .cc-t { font-size: 1.5rem; } #comp-chapitres .cc .n, #comp-chapitres .cc .etat, #comp-chapitres .cc .revenir { font-size: 1.3rem; }
+#mode-competences .tours-tete, #mode-competences .leg-c, #mode-competences .axe-c, #mode-competences .suj span, #mode-competences .allure .mots { font-size: 1.25rem; color: #C6D0E6; } #mode-competences .bloc-tours-titre { font-size: 1.35rem; color: #C6D0E6; } #mode-competences .tour { font-size: 1.3rem; color: #C6D0E6; padding-top: 0.5rem; padding-bottom: 0.5rem; } #mode-competences .tour b { font-size: 1.45rem; } #mode-competences .tour .pt { font-size: 1.3rem; } #mode-competences .tours-tete, #mode-competences .tour { grid-template-columns: 7.8rem 6.6rem 3.4rem 4.6rem 4.6rem minmax(0, 1fr); } #mode-competences .tour .qd { font-size: 1.25rem; letter-spacing: -0.03em; } #mode-competences .compte { font-size: 1.3rem; color: #C6D0E6; }
+.cv-tete > span { font-size: 1.25rem; color: #C6D0E6; } .cv-leg { font-size: 1.25rem; color: #C6D0E6; } .cv-l > span { font-size: 1.45rem; } .cv-l .nom { font-size: 1.4rem; line-height: 1.05; white-space: normal; } .cv-l { grid-template-columns: 2.4rem minmax(0, 1fr) 5.4rem 6rem 4.6rem 5rem 5.6rem 6rem 5.8rem; gap: 0.6rem; } .cv-d p { font-size: 1.3rem; } .cv-s span { font-size: 1.35rem; } .serre .cv-liste .cv-l { flex-basis: 3.1rem; }
+
+/* ---------------------------------------------------------------- ENTRAÎNEMENT */
+#entrainement .et-c small { font-size: 1.3rem; } #entrainement .et-s small { font-size: 1.2rem; white-space: nowrap; } #entrainement .et-nb { font-size: 1.2rem; } #entrainement .et-quoi small, #entrainement .et-regle small { font-size: 1.3rem; }
+
+/* ---------------------------------------------------------------- ANALYSE */
+#analyse .an-t small, #analyse .an-donne small, #analyse .an-ciel small { font-size: 1.3rem; }
+/* ---------------------------------------------------------------- CARRIÈRE */
+.m-res small { font-size: 1.3rem; color: #C6D0E6; }
+/* ---------------------------------------------------------------- ÉCOLE */
+#ecole .ec-gestes b { font-size: 1.6rem; } #ecole .ec-gestes small, #ecole .ec-preuve small { font-size: 1.4rem; }
+
+/* ---------------------------------------------------------------- LE DÉPART : l'état de chaque étape se lit du siège */
+.ligne-etape .titre-etape { font-size: 1.6rem; } .ligne-etape .titre-etape small { font-size: 1.3rem; color: #C6D0E6; max-width: 50rem; } .ligne-etape .statut { font-size: 1.2rem; letter-spacing: 0.08em; } .ligne-etape .chrono { font-size: 1.25rem; }
+#notification { font-size: 1.6rem; }
+#entrainement .et-t1 { font-size: 1.15rem; }

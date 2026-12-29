@@ -1,0 +1,1 @@
+{"circuit":"austin_national","regle":"temps entre la sortie d'un virage et le freinage du suivant, à la vitesse de l'IA ; même calcul que volet/a_l_ecran.py","suites":{"moins de 3.0 s":[["Esses","Virage 6 A","Virage 6 B","Virage 12","Virages 13 et 14","Virage 15"],["Virage 19","The Andretti"]],"moins de 1.5 s":[["Esses","Virage 6 A","Virage 6 B"]]}}

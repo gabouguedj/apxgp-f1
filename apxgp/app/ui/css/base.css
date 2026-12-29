@@ -1,0 +1,439 @@
+/* ==========================================================================
+   base.css — Les fondations de LUMEN APEX (direction artistique, doc 05 §2)
+   --------------------------------------------------------------------------
+   Ce fichier contient :
+     1. les « jetons » de design (couleurs, polices, courbes de mouvement) ;
+     2. l'échelle de taille (tout est en « rem », calé sur la taille de l'écran) ;
+     3. les calques de fond (toile WebGL, voiles) ;
+     4. les éléments communs : logo, barre d'état, panneaux en verre, boutons.
+   Les écrans eux-mêmes sont dans ecrans.css.
+
+   RÈGLE DE PERFORMANCE (doc 05 §2.7) : on n'ANIME que `transform` et `opacity`.
+   Les lueurs (box-shadow) sont posées une fois pour toutes dans un calque
+   ::after dont on anime seulement l'opacité.
+   ========================================================================== */
+
+/* --- 1. Jetons de design ------------------------------------------------- */
+:root {
+  /* Fonds (du plus sombre au plus clair) */
+  --fond0: #05070D;          /* Asphalte nuit : fond général */
+  --fond1: #0B1220;          /* Bleu carbone : dégradés */
+  --fond2: #141C2E;          /* Ardoise : cartes au repos */
+  --verre: rgba(255, 255, 255, 0.06);
+  --verre-fort: rgba(255, 255, 255, 0.10);
+  --lisere: rgba(255, 255, 255, 0.14);
+
+  /* Accents : UN froid pour naviguer, UN chaud réservé au départ */
+  --cyan: #38E8FF;           /* Lumen cyan : focus, sélection */
+  --cyan-p: #0FA3C9;         /* Cyan profond : grandes lueurs */
+  --ambre: #FF7A2F;          /* Ambre départ : bouton LANCER, feux */
+  --vert: #3DFF9A;           /* Étape OK */
+  --rouge: #FF3B5C;          /* Étape en échec */
+  --jaune: #FFD23F;          /* Étape ignorée / avertissement */
+
+  /* Textes */
+  --t1: #F2F6FF;             /* Titres */
+  --t2: #9AA8C7;             /* Libellés */
+  --t3: #5B6785;             /* Indications discrètes */
+
+  /* Teinte du jeu qui a le focus (changée par le JavaScript) */
+  --teinte: #38E8FF;
+
+  /* Polices (embarquées, voir polices.css) */
+  --police-titre: 'Unbounded', 'Saira', system-ui, sans-serif;
+  --police-ui: 'Saira', system-ui, sans-serif;
+  --police-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Courbes de mouvement (équivalents CSS des courbes GSAP du doc 05 §2.4) */
+  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-focus: cubic-bezier(0.2, 0.8, 0.2, 1);        /* A6 : prise de focus */
+  --ease-perte: cubic-bezier(0.4, 0, 1, 1);            /* A7 : perte de focus */
+  --ease-p2-in: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+  --ease-p2-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-sine: cubic-bezier(0.445, 0.05, 0.55, 0.95);
+
+  /* Durées (raccourcies en mode « mouvements réduits », voir plus bas) */
+  --d-focus: 220ms;
+  --d-perte: 160ms;
+  --d-libelle: 200ms;
+}
+
+
+html {
+  font-size: min(calc(100vw / 160), calc(100vh / 90));
+  background: var(--fond0);
+  color: var(--t1);
+  -webkit-font-smoothing: antialiased;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  font-family: var(--police-ui);
+  font-size: 1.25rem;              /* Texte courant : Saira 400, 20 px en 2560 */
+  font-weight: 400;
+  background: var(--fond0);
+  user-select: none;
+  cursor: default;
+}
+/* Le curseur disparaît quand on navigue au clavier/manette (classe posée en JS) */
+body.sans-souris, body.sans-souris * { cursor: none !important; }
+
+/* Chiffres : toujours de même largeur, pour que les chronos ne « dansent » pas */
+.mono {
+  font-family: var(--police-mono);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.125rem;
+}
+
+/* Libellé type : capitales très espacées, Saira 600 étirée (wdth 112) */
+.libelle {
+  font-family: var(--police-ui);
+  font-weight: 600;
+  font-stretch: 112%;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 1.375rem;
+  color: var(--t2);
+}
+.libelle-petit {
+  font-family: var(--police-ui);
+  font-weight: 600;
+  font-stretch: 112%;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.95rem;
+  color: var(--t3);
+}
+
+/* --- 3. Calques de fond -------------------------------------------------- */
+/* La toile WebGL (UNE SEULE pour toute l'application) : fond génératif,
+   grille de piste, particules. Elle est rendue en résolution réduite puis
+   agrandie (voir scene3d.js) : le texte HTML par-dessus reste net. */
+#toile-3d {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  opacity: 0;                      /* Révélée par l'intro */
+  z-index: 0;
+}
+/* Voile sombre en bas et sur la gauche : garde le texte lisible
+   (doc 05 : « voile sombre à 55 % en bas »). Statique, donc gratuit. */
+#voile {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5,7,13,0.55) 0%, rgba(5,7,13,0) 22%),
+    linear-gradient(0deg, rgba(5,7,13,0.78) 0%, rgba(5,7,13,0.35) 30%, rgba(5,7,13,0) 55%),
+    linear-gradient(90deg, rgba(5,7,13,0.62) 0%, rgba(5,7,13,0) 48%);
+  opacity: 0;
+}
+/* Grain très léger par-dessus tout (texture de film, image fixe) */
+#grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Chaque écran occupe toute la fenêtre ; un seul est « actif » à la fois. */
+.ecran {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+.ecran.actif {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* --- 4. Logo LUMEN APEX -------------------------------------------------- */
+/* Position FINALE : en haut à gauche. Pendant l'intro, le JavaScript le
+   déplace au centre avec une transformation, puis le « replie » ici (A4). */
+#logo {
+  position: fixed;
+  left: 5rem;
+  top: 3.4rem;
+  z-index: 40;
+  transform-origin: 0 0;
+  /* Pas de will-change ici : le navigateur redessine ainsi le texte net
+     à chaque taille (l'intro le montre 4 fois plus grand). */
+  opacity: 0;
+  pointer-events: none;
+}
+#logo .mot {
+  position: relative;
+  display: block;
+  font-family: var(--police-titre);
+  font-weight: 900;
+  font-size: 2.1rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  white-space: nowrap;
+  color: #C3CDE2;                  /* argent « chrome » : le reflet blanc y brille */
+}
+/* Chaque lettre est dans une « fenêtre » (overflow hidden) : elle monte
+   depuis le bas et se révèle comme derrière un masque (A2). */
+#logo .lettre, #logo .lettre-f {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.06em 0 0.1em;
+}
+#logo .lettre-f > span { display: inline-block; }
+#logo .lettre > span {
+  display: inline-block;
+}
+#logo .espace { width: 0.42em; }
+/* Le « A » de APEX porte l'accent cyan */
+#logo .lettre.accent > span { color: var(--cyan); }
+/* Copie lumineuse du mot, floue, dont on anime l'opacité au rythme (pulsation) */
+#logo .lueur {
+  position: absolute;
+  inset: 0;
+  color: var(--cyan);
+  filter: blur(0.5rem);
+  opacity: 0;
+  pointer-events: none;
+}
+/* Reflet qui traverse le logo en diagonale (A3) : chaque lettre est remplie
+   d'une bande de lumière ; le JavaScript décale la bande lettre par lettre
+   pour qu'elle paraisse continue sur tout le mot. */
+#logo .reflet {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#logo .reflet .lettre-f > span {
+  color: transparent;
+  background-image: linear-gradient(110deg, transparent 0%, rgba(255,255,255,0) 30%, #FFFFFF 45%, #FFFFFF 55%, rgba(230,253,255,0) 70%, transparent 100%);
+  background-repeat: no-repeat;
+  background-position: -9999px 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+#logo .sous-mot {
+  display: block;
+  margin-top: 0.55rem;
+  font-family: var(--police-ui);
+  font-weight: 600;
+  font-stretch: 118%;
+  text-transform: uppercase;
+  letter-spacing: 0.36em;
+  font-size: 0.86rem;
+  color: var(--t2);
+  white-space: nowrap;
+}
+#logo .sous-mot b { color: var(--cyan); font-weight: 700; }
+
+/* --- 5. Barre d'état (bas d'écran) -------------------------------------- */
+#barre-etat {
+  position: fixed;
+  left: 5rem;
+  right: 5rem;
+  bottom: 2.4rem;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 2.6rem;
+  opacity: 0;
+  pointer-events: none;
+}
+#barre-etat .pastilles { display: flex; gap: 1.8rem; }
+.pastille {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--police-ui);
+  font-weight: 600;
+  font-stretch: 110%;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.85rem;
+  color: var(--t2);
+}
+.pastille i {
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 50%;
+  background: var(--t3);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.12);
+}
+.pastille[data-etat="ok"] i { background: var(--vert); box-shadow: 0 0 0.6rem rgba(61,255,154,0.7); }
+.pastille[data-etat="echec"] i { background: var(--rouge); box-shadow: 0 0 0.6rem rgba(255,59,92,0.7); }
+.pastille[data-etat="ignore"] i { background: var(--jaune); box-shadow: 0 0 0.6rem rgba(255,210,63,0.6); }
+#barre-etat .aides { display: flex; gap: 1.6rem; margin-left: auto; }
+.aide {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 500;
+  font-stretch: 108%;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--t2);
+}
+/* Petite « touche » dessinée (Entrée, Échap, flèches…) */
+.touche {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.7rem;
+  height: 1.7rem;
+  padding: 0 0.45rem;
+  border-radius: 0.4rem;
+  border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.06);
+  font-family: var(--police-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--t1);
+}
+#barre-etat .heure { font-size: 1.05rem; color: var(--t1); min-width: 4.2rem; text-align: right; }
+.badge-demo {
+  padding: 0.25rem 0.7rem;
+  border-radius: 99rem;
+  border: 1px solid rgba(255,210,63,0.5);
+  color: var(--jaune);
+  font-weight: 700;
+  font-stretch: 112%;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+/* --- 6. Panneau en verre (recette commune) ------------------------------ */
+.verre {
+  position: relative;
+  background:
+    linear-gradient(160deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.035) 42%, rgba(255,255,255,0.05) 100%),
+    rgba(11,18,32,0.72);
+  border: 1px solid var(--lisere);
+  border-radius: 1.4rem;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 2rem 4rem rgba(0,0,0,0.45);
+}
+
+/* --- 7. Boutons --------------------------------------------------------- */
+.bouton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 2rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--lisere);
+  background: rgba(255,255,255,0.05);
+  color: var(--t1);
+  font-family: var(--police-ui);
+  font-weight: 600;
+  font-stretch: 100%;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform var(--d-perte) var(--ease-perte), font-stretch var(--d-libelle) var(--ease-p2-out);
+}
+/* Lueur pré-calculée, révélée par l'opacité (jamais de box-shadow animé) */
+.bouton::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid var(--cyan);
+  box-shadow: 0 0 1.5rem rgba(56,232,255,0.45), 0 0 5rem rgba(56,232,255,0.18), inset 0 0 1.2rem rgba(56,232,255,0.15);
+  opacity: 0;
+  transition: opacity var(--d-perte) var(--ease-perte);
+  pointer-events: none;
+}
+.bouton.focus {
+  transform: scale(1.06);
+  font-stretch: 115%;               /* A10 : le libellé « accélère » */
+  transition: transform var(--d-focus) var(--ease-focus), font-stretch var(--d-libelle) var(--ease-p2-out);
+}
+.bouton.focus::after { opacity: 1; transition: opacity var(--d-focus) var(--ease-focus); }
+.bouton.danger.focus::after { border-color: var(--rouge); box-shadow: 0 0 1.5rem rgba(255,59,92,0.45), 0 0 5rem rgba(255,59,92,0.18); }
+.bouton.attention.focus::after { border-color: var(--jaune); box-shadow: 0 0 1.5rem rgba(255,210,63,0.4), 0 0 5rem rgba(255,210,63,0.15); }
+
+/* Le bouton LANCER : le SEUL élément ambre de l'écran des jantes */
+.bouton-lancer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.35rem 3.2rem;
+  border-radius: 1.1rem;
+  border: 1px solid rgba(255,170,120,0.9);
+  background: linear-gradient(180deg, #FF9A55 0%, var(--ambre) 55%, #E85A12 100%);
+  color: #1A0A02;
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 1.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.bouton-lancer::after {             /* Lueur ambre qui « respire » (A13) */
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 0 0 1.6rem rgba(255,122,47,0.75), 0 0 4.5rem rgba(255,122,47,0.4), 0 0 9rem rgba(255,122,47,0.18);
+  opacity: 0.6;
+  animation: respire-lancer 1.2s var(--ease-sine) infinite alternate;
+  pointer-events: none;
+}
+.bouton-lancer .touche { border-color: rgba(26,10,2,0.45); background: rgba(26,10,2,0.12); color: #1A0A02; }
+@keyframes respire-lancer { from { opacity: 0.6; } to { opacity: 1; } }
+
+/* --- 8. Compteur d'images (?fps=1) -------------------------------------- */
+#compteur-fps {
+  position: fixed;
+  right: 1rem;
+  top: 0.8rem;
+  z-index: 100;
+  font-family: var(--police-mono);
+  font-size: 0.9rem;
+  color: var(--vert);
+  background: rgba(0,0,0,0.55);
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.4rem;
+  display: none;
+}
+
+/* --- 9. Flash blanc et fondu au noir (fin de séquence, A17/A18) --------- */
+#flash, #rideau {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+}
+#flash { background: #FFFFFF; }
+#rideau { background: #000000; }
+
+/* --- 10. Mode « mouvements réduits » ------------------------------------
+   Activé si Windows le demande (prefers-reduced-motion) ou depuis le menu.
+   Coupe les animations d'ambiance et ramène les durées à 120 ms maximum. */
+html.mouvement-reduit {
+  --d-focus: 120ms;
+  --d-perte: 100ms;
+  --d-libelle: 100ms;
+}
+html.mouvement-reduit .bouton-lancer::after { animation: none; opacity: 0.85; }
+html.mouvement-reduit .reflet-carte,
+html.mouvement-reduit .fantome { animation: none !important; }

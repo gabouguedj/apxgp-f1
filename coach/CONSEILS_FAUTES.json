@@ -1,0 +1,3507 @@
+{
+ "familles": {
+  "relance": [
+   "sortie_lente",
+   "plein_tard",
+   "gaz_tard",
+   "gaz_absent"
+  ]
+ },
+ "opposes": [
+  [
+   "corde_lente",
+   "corde_trop_vite"
+  ],
+  [
+   "frein_tot",
+   "frein_tard"
+  ],
+  [
+   "corde_tot",
+   "corde_tard"
+  ],
+  [
+   "braquage_tot",
+   "braquage_tard"
+  ],
+  [
+   "rapport_haut",
+   "rapport_bas"
+  ],
+  [
+   "patinage",
+   "relance"
+  ]
+ ],
+ "circuits": {
+  "austin": {
+   "Big Red": [
+    {
+     "conseil": "Freine dans la montée, elle t'aide à ralentir.",
+     "case": "freinage",
+     "corrige": [
+      "frein_mou",
+      "frein_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 140 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Esses": [
+    {
+     "conseil": "Reste souple au volant, ne cherche pas chaque vibreur.",
+     "case": "trajectoires",
+     "corrige": [
+      "volant_corrige"
+     ]
+    },
+    {
+     "conseil": "Freine 70 mètres avant la corde, et passe en sixième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 6": [
+    {
+     "conseil": "Lève juste un peu, et garde la voiture à droite.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente",
+      "leve_tot"
+     ]
+    },
+    {
+     "conseil": "Vise 215 à la corde, en cinquième.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente",
+      "corde_trop_vite",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 7": [
+    {
+     "conseil": "Ralentis assez ici, le suivant est plus serré.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_trop_vite"
+     ]
+    },
+    {
+     "conseil": "Freine 70 mètres avant la corde, et passe en cinquième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 8": [
+    {
+     "conseil": "Coupe le vibreur, puis redresse tout de suite.",
+     "case": "trajectoires",
+     "corrige": [
+      "volant_sortie",
+      "corde_tard"
+     ]
+    },
+    {
+     "conseil": "Freine 70 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Bobby Pin": [
+    {
+     "conseil": "Sors tôt sur les gaz, la grande ligne droite commence.",
+     "case": "gaz",
+     "corrige": [
+      "relance"
+     ]
+    },
+    {
+     "conseil": "Freine 130 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 12": [
+    {
+     "conseil": "Gros freinage, puis relâche doucement en tournant.",
+     "case": "freinage",
+     "corrige": [
+      "frein_mou",
+      "roue_libre"
+     ]
+    },
+    {
+     "conseil": "Freine 140 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virages 13 et 14": [
+    {
+     "conseil": "Reste à gauche longtemps avant de plonger.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_tot",
+      "braquage_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 90 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 15": [
+    {
+     "conseil": "Tourne tard, la sortie se referme.",
+     "case": "trajectoires",
+     "corrige": [
+      "braquage_tot",
+      "corde_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 90 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 19": [
+    {
+     "conseil": "La piste penche vers l'extérieur, freine un peu plus tôt.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tard",
+      "corde_trop_vite"
+     ]
+    },
+    {
+     "conseil": "Freine 100 mètres avant la corde, et passe en quatrième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "The Andretti": [
+    {
+     "conseil": "Laisse filer jusqu'au bord en sortie.",
+     "case": "trajectoires",
+     "corrige": [
+      "volant_sortie"
+     ]
+    },
+    {
+     "conseil": "Freine 100 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ]
+  },
+  "brands_hatch": {
+   "Paddock Hill Bend": [
+    {
+     "conseil": "Freine avant la bascule, la corde est cachée en bas.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tard",
+      "frein_absent"
+     ]
+    },
+    {
+     "conseil": "Freine 70 mètres avant la corde, et passe en sixième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Druids": [
+    {
+     "conseil": "Freine dans la montée, et sors tôt.",
+     "case": "freinage",
+     "corrige": []
+    },
+    {
+     "conseil": "Freine 130 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Graham Hill Bend": [
+    {
+     "conseil": "Laisse-la descendre, sans gaz avant la corde.",
+     "case": "gaz",
+     "corrige": [
+      "patinage",
+      "gaz_hesitant"
+     ]
+    },
+    {
+     "conseil": "Freine 50 mètres avant la corde, et passe en quatrième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Surtees": [
+    {
+     "conseil": "Garde la vitesse, la grande ligne droite suit.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente"
+     ]
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Hawthorn Bend": [
+    {
+     "conseil": "Un coup de frein court, et fais-lui confiance.",
+     "case": "freinage",
+     "corrige": [
+      "corde_lente",
+      "frein_tot"
+     ]
+    },
+    {
+     "conseil": "Vise 280 à la corde, en septième.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente",
+      "corde_trop_vite",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Westfield Bend": [
+    {
+     "conseil": "Pose-la tôt sur la corde, puis laisse filer.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_tard",
+      "volant_sortie"
+     ]
+    },
+    {
+     "conseil": "Freine 80 mètres avant la corde, et passe en cinquième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Sheene Curve": [
+    {
+     "conseil": "Tourne avant de voir la sortie.",
+     "case": "trajectoires",
+     "corrige": [
+      "braquage_tard",
+      "corde_tard"
+     ]
+    },
+    {
+     "conseil": "Freine 60 mètres avant la corde, et passe en sixième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Stirling's": [
+    {
+     "conseil": "Freine droit, et sors fort vers la fin du tour.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "retro_en_virage"
+     ]
+    },
+    {
+     "conseil": "Freine 80 mètres avant la corde, et passe en quatrième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Clark Curve": [
+    {
+     "conseil": "Reste à droite longtemps, et ouvre doucement.",
+     "case": "trajectoires",
+     "corrige": [
+      "braquage_tot",
+      "corde_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 80 mètres avant la corde, et passe en cinquième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ]
+  },
+  "donington": {
+   "Redgate": [
+    {
+     "conseil": "Corde tard, la descente derrière se prend à fond.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_tot",
+      "braquage_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 110 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Old Hairpin": [
+    {
+     "conseil": "Freine en ligne, la voiture est légère dans la descente.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "retro_en_virage"
+     ]
+    },
+    {
+     "conseil": "Freine 80 mètres avant la corde, et passe en sixième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "McLean's": [
+    {
+     "conseil": "Freine droit après la courbe, et sors large.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "retro_en_virage",
+      "volant_sortie"
+     ]
+    },
+    {
+     "conseil": "Freine 100 mètres avant la corde, et passe en quatrième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Coppice": [
+    {
+     "conseil": "Tourne avant de voir la corde, elle est derrière la bosse.",
+     "case": "trajectoires",
+     "corrige": [
+      "braquage_tard",
+      "corde_tard"
+     ]
+    },
+    {
+     "conseil": "Freine 80 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Fogarty Esses": [
+    {
+     "conseil": "Coupe les vibreurs, et garde la voiture droite.",
+     "case": "trajectoires",
+     "corrige": [
+      "volant_corrige",
+      "corde_tard"
+     ]
+    },
+    {
+     "conseil": "Freine 100 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Melbourne Hairpin": [
+    {
+     "conseil": "Freine tôt, ça descend, et tourne une seule fois.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tard",
+      "volant_corrige"
+     ]
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Goddards": [
+    {
+     "conseil": "Attends la corde, puis gaz vers la ligne droite.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_tot",
+      "patinage"
+     ]
+    },
+    {
+     "conseil": "Freine 110 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ]
+  },
+  "fuji": {
+   "TGR Corner": [
+    {
+     "conseil": "Freine droit, tu arrives très vite.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "retro_en_virage"
+     ]
+    },
+    {
+     "conseil": "Freine 140 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Coca-Cola Corner": [
+    {
+     "conseil": "Freine court, la piste penche dehors en sortie.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 80 mètres avant la corde, et passe en cinquième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "100R": [
+    {
+     "conseil": "Un seul angle de volant, et patience jusqu'à la fin.",
+     "case": "trajectoires",
+     "corrige": [
+      "volant_corrige",
+      "gaz_hesitant"
+     ]
+    },
+    {
+     "conseil": "Vise 250 à la corde, en sixième.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente",
+      "corde_trop_vite",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Hairpin": [
+    {
+     "conseil": "Reste à droite jusqu'au bout avant de freiner.",
+     "case": "trajectoires",
+     "corrige": [
+      "braquage_tot",
+      "corde_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 100 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Dunlop Corner": [
+    {
+     "conseil": "Freine droit, puis pense déjà au gauche.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "retro_en_virage"
+     ]
+    },
+    {
+     "conseil": "Freine 140 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 12": [
+    {
+     "conseil": "Garde du volant pour après, la montée t'aide.",
+     "case": "trajectoires",
+     "corrige": []
+    },
+    {
+     "conseil": "Freine 70 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "GR Supra Corner": [
+    {
+     "conseil": "Attends la deuxième corde pour les gaz.",
+     "case": "gaz",
+     "corrige": [
+      "patinage",
+      "gaz_hesitant"
+     ]
+    },
+    {
+     "conseil": "Freine 100 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Panasonic Corner": [
+    {
+     "conseil": "La sortie d'abord : un kilomètre et demi à fond derrière.",
+     "case": "gaz",
+     "corrige": [
+      "relance"
+     ]
+    },
+    {
+     "conseil": "Freine 90 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ]
+  },
+  "imola": {
+   "Tamburello": [
+    {
+     "conseil": "Prends le deuxième vibreur sans tirer sur le volant.",
+     "case": "trajectoires",
+     "corrige": [
+      "volant_corrige"
+     ]
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Villeneuve": [
+    {
+     "conseil": "Sacrifie l'entrée, la sortie compte jusqu'à la Tosa.",
+     "case": "trajectoires",
+     "corrige": [
+      "relance",
+      "corde_trop_vite"
+     ]
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en quatrième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Tosa": [
+    {
+     "conseil": "Attends la corde, elle est tard, puis gaz dans la montée.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_tot",
+      "braquage_tot",
+      "patinage"
+     ]
+    },
+    {
+     "conseil": "Freine 100 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Piratella": [
+    {
+     "conseil": "Tourne avant de voir la corde, elle est derrière la bosse.",
+     "case": "trajectoires",
+     "corrige": [
+      "braquage_tard",
+      "corde_tard"
+     ]
+    },
+    {
+     "conseil": "Freine 80 mètres avant la corde, et passe en cinquième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Acque Minerali": [
+    {
+     "conseil": "Garde du frein en descendant, jusqu'au deuxième droite.",
+     "case": "freinage",
+     "corrige": [
+      "roue_libre"
+     ]
+    },
+    {
+     "conseil": "Freine 110 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Variante Alta": [
+    {
+     "conseil": "Passe sur les vibreurs, mais redresse avant les gaz.",
+     "case": "gaz",
+     "corrige": [
+      "patinage",
+      "volant_sortie"
+     ]
+    },
+    {
+     "conseil": "Freine 140 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Rivazza 1": [
+    {
+     "conseil": "Freine droit, la piste descend.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "retro_en_virage"
+     ]
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Rivazza 2": [
+    {
+     "conseil": "Attends que la voiture soit droite avant les gaz.",
+     "case": "gaz",
+     "corrige": [
+      "patinage",
+      "gaz_hesitant",
+      "volant_sortie"
+     ]
+    },
+    {
+     "conseil": "Vise 145 à la corde, en troisième.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente",
+      "corde_trop_vite",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ]
+  },
+  "kyalami": {
+   "Crowthorne": [
+    {
+     "conseil": "Gros freinage droit, puis tourne une seule fois.",
+     "case": "freinage",
+     "corrige": [
+      "frein_mou",
+      "braquage_tot",
+      "volant_corrige"
+     ]
+    },
+    {
+     "conseil": "Freine 140 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Barbeque": [
+    {
+     "conseil": "Freine court, et garde de la vitesse pour la montée.",
+     "case": "freinage",
+     "corrige": [
+      "corde_lente",
+      "frein_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 80 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Sunset": [
+    {
+     "conseil": "Lève à peine, et tiens le même angle de volant.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente",
+      "leve_tot",
+      "volant_corrige"
+     ]
+    },
+    {
+     "conseil": "Vise 250 à la corde, en sixième.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente",
+      "corde_trop_vite",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Clubhouse Bend": [
+    {
+     "conseil": "Freine droit, en sortant du long droite.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "retro_en_virage"
+     ]
+    },
+    {
+     "conseil": "Freine 130 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "The Esses": [
+    {
+     "conseil": "Un coup de frein court, puis enchaîne le droite.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "corde_lente"
+     ]
+    },
+    {
+     "conseil": "Vise 205 à la corde, en cinquième.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente",
+      "corde_trop_vite",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Leeukop": [
+    {
+     "conseil": "Patiente au milieu, puis sors fort dans la descente.",
+     "case": "gaz",
+     "corrige": [
+      "relance",
+      "gaz_hesitant"
+     ]
+    },
+    {
+     "conseil": "Freine 130 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "The Crocodiles": [
+    {
+     "conseil": "Freine droit, la voiture arrive très vite.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "retro_en_virage"
+     ]
+    },
+    {
+     "conseil": "Freine 150 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Cheetah et Ingwe": [
+    {
+     "conseil": "Attends la corde, la grande ligne droite est après.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_tot",
+      "patinage"
+     ]
+    },
+    {
+     "conseil": "Freine 110 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ]
+  },
+  "laguna_seca": {
+   "Andretti Hairpin": [
+    {
+     "conseil": "Freine droit après la bosse, puis vise la deuxième corde.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "corde_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 140 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 3": [
+    {
+     "conseil": "Laisse-la rouler, le vibreur dehors est plat.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente",
+      "volant_sortie"
+     ]
+    },
+    {
+     "conseil": "Freine 70 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 4": [
+    {
+     "conseil": "Lève à peine, puis gaz très tôt.",
+     "case": "gaz",
+     "corrige": [
+      "relance",
+      "leve_tot",
+      "corde_lente"
+     ]
+    },
+    {
+     "conseil": "Vise 220 à la corde, en cinquième.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente",
+      "corde_trop_vite",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 5": [
+    {
+     "conseil": "La piste te tient, appuie-toi dessus.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente"
+     ]
+    },
+    {
+     "conseil": "Freine 100 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 6": [
+    {
+     "conseil": "Garde ton élan, la montée derrière est longue.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente"
+     ]
+    },
+    {
+     "conseil": "Freine 60 mètres avant la corde, et passe en cinquième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Corkscrew": [
+    {
+     "conseil": "Freine avant le sommet, puis plonge à droite.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tard"
+     ]
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 10": [
+    {
+     "conseil": "Un coup de frein court, et appuie-toi sur la piste.",
+     "case": "freinage",
+     "corrige": [
+      "corde_lente",
+      "frein_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 60 mètres avant la corde, et passe en cinquième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 11": [
+    {
+     "conseil": "Entre doucement, la sortie fait toute la ligne droite.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_trop_vite",
+      "frein_sortie"
+     ]
+    },
+    {
+     "conseil": "Freine 100 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ]
+  },
+  "monza": {
+   "Variante del Rettifilo": [
+    {
+     "conseil": "Freine droit, puis laisse passer le vibreur sans tirer sur le volant.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "volant_corrige"
+     ]
+    },
+    {
+     "conseil": "Freine 170 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Variante della Roggia": [
+    {
+     "conseil": "Coupe franchement le premier vibreur, et prépare la sortie.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_tard",
+      "braquage_tard"
+     ]
+    },
+    {
+     "conseil": "Freine 130 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Prima Curva di Lesmo": [
+    {
+     "conseil": "Reste large, la corde est tard.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_tot",
+      "braquage_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 80 mètres avant la corde, et passe en cinquième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Seconda Curva di Lesmo": [
+    {
+     "conseil": "Soigne la sortie, elle lance toute la ligne droite.",
+     "case": "gaz",
+     "corrige": [
+      "relance"
+     ]
+    },
+    {
+     "conseil": "Freine 80 mètres avant la corde, et passe en quatrième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Variante Ascari": [
+    {
+     "conseil": "Tout se joue au premier gauche, ensuite laisse-la rouler.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente"
+     ]
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Curva Alboreto": [
+    {
+     "conseil": "Tourne une seule fois, puis ouvre le volant petit à petit.",
+     "case": "trajectoires",
+     "corrige": [
+      "volant_corrige",
+      "volant_sortie"
+     ]
+    },
+    {
+     "conseil": "Freine 110 mètres avant la corde, et passe en cinquième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ]
+  },
+  "mount_panorama": {
+   "Hell Corner": [
+    {
+     "conseil": "Sors propre, la montée est très longue.",
+     "case": "gaz",
+     "corrige": [
+      "patinage",
+      "gaz_hesitant"
+     ]
+    },
+    {
+     "conseil": "Freine 100 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Griffins Bend": [
+    {
+     "conseil": "Ne sors pas trop large, la piste penche dehors.",
+     "case": "trajectoires",
+     "corrige": []
+    },
+    {
+     "conseil": "Freine 100 mètres avant la corde, et passe en cinquième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "The Cutting": [
+    {
+     "conseil": "Reste près du mur, et garde de la vitesse pour la montée.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente"
+     ]
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "The Dipper": [
+    {
+     "conseil": "Garde le pied sur le frein, et place-la pour le gauche.",
+     "case": "freinage",
+     "corrige": [
+      "roue_libre"
+     ]
+    },
+    {
+     "conseil": "Freine 250 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Forrest's Elbow": [
+    {
+     "conseil": "Attends, puis sors vite : la grande descente commence.",
+     "case": "gaz",
+     "corrige": [
+      "relance"
+     ]
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "The Chase": [
+    {
+     "conseil": "Freine droit après la courbe, jamais dedans.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "retro_en_virage"
+     ]
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Murray's Corner": [
+    {
+     "conseil": "Freine droit, et tourne une seule fois.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "volant_corrige"
+     ]
+    },
+    {
+     "conseil": "Freine 110 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ]
+  },
+  "nurburgring_24h": {
+   "Yokohama-S": [
+    {
+     "conseil": "Freine droit, puis braque tout de suite à gauche.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "retro_en_virage"
+     ]
+    },
+    {
+     "conseil": "Freine 190 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Ford-Kurve": [
+    {
+     "conseil": "Deux freinages : à gauche, puis plus fort à droite.",
+     "case": "freinage",
+     "corrige": [
+      "frein_mou"
+     ]
+    },
+    {
+     "conseil": "Freine 90 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Dunlop-Kehre": [
+    {
+     "conseil": "Freine dans la descente, et attends pour les gaz.",
+     "case": "gaz",
+     "corrige": [
+      "patinage",
+      "gaz_hesitant"
+     ]
+    },
+    {
+     "conseil": "Freine 150 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Kumho-Kurve": [
+    {
+     "conseil": "Freine court, le droite arrive juste après.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Warsteiner-Kurve": [
+    {
+     "conseil": "Gaz tôt, la courbe d'après se prend à fond.",
+     "case": "gaz",
+     "corrige": [
+      "relance"
+     ]
+    },
+    {
+     "conseil": "Vise 160 à la corde, en troisième.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente",
+      "corde_trop_vite",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Veedol-Schikane": [
+    {
+     "conseil": "Coupe bien les deux vibreurs, la voiture reste droite.",
+     "case": "trajectoires",
+     "corrige": [
+      "volant_corrige",
+      "corde_tard"
+     ]
+    },
+    {
+     "conseil": "Freine 110 mètres avant la corde, et passe en quatrième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Sabine-Schmitz-Kurve": [
+    {
+     "conseil": "Deux gauches : le deuxième est plus serré.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_trop_vite"
+     ]
+    },
+    {
+     "conseil": "Freine 70 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Hatzenbach": [
+    {
+     "conseil": "Freine court, puis une main souple dans les esses.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "volant_corrige"
+     ]
+    },
+    {
+     "conseil": "Freine 110 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Hatzenbach 2": [
+    {
+     "conseil": "Freine court, la suite est plus lente.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en quatrième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Hocheichen": [
+    {
+     "conseil": "Freine fort, et place-la pour le gauche.",
+     "case": "freinage",
+     "corrige": [
+      "frein_mou"
+     ]
+    },
+    {
+     "conseil": "Freine 90 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Aremberg": [
+    {
+     "conseil": "Tu arrives très vite : freine droit et fort.",
+     "case": "freinage",
+     "corrige": [
+      "frein_mou",
+      "braquage_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 130 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Adenauer Forst": [
+    {
+     "conseil": "Un coup de frein à droite, puis le gros pour le gauche.",
+     "case": "freinage",
+     "corrige": [
+      "frein_mou"
+     ]
+    },
+    {
+     "conseil": "Freine 190 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Metzgesfeld": [
+    {
+     "conseil": "Freine après la grande courbe, jamais dedans.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "retro_en_virage"
+     ]
+    },
+    {
+     "conseil": "Freine 100 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Kallenhard": [
+    {
+     "conseil": "Freine en descente, et tourne une seule fois.",
+     "case": "trajectoires",
+     "corrige": [
+      "volant_corrige"
+     ]
+    },
+    {
+     "conseil": "Freine 80 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Wehrseifen": [
+    {
+     "conseil": "Commence à freiner dans le droite, la descente te pousse.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tard"
+     ]
+    },
+    {
+     "conseil": "Freine 150 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Breidscheid": [
+    {
+     "conseil": "Un seul freinage, et pense déjà au droite.",
+     "case": "freinage",
+     "corrige": [
+      "frein_hesitant"
+     ]
+    },
+    {
+     "conseil": "Freine 90 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Ex-Mühle": [
+    {
+     "conseil": "Un petit coup de frein, la montée t'aide.",
+     "case": "freinage",
+     "corrige": [
+      "corde_lente",
+      "frein_tot"
+     ]
+    },
+    {
+     "conseil": "Vise 180 à la corde, en quatrième.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente",
+      "corde_trop_vite",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Bergwerk": [
+    {
+     "conseil": "Soigne la sortie : deux kilomètres et demi à fond derrière.",
+     "case": "gaz",
+     "corrige": [
+      "relance"
+     ]
+    },
+    {
+     "conseil": "Freine 110 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Steilstrecke": [
+    {
+     "conseil": "Gros freinage dans la côte, et patience à la corde.",
+     "case": "freinage",
+     "corrige": [
+      "frein_mou"
+     ]
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Karussell": [
+    {
+     "conseil": "Un seul angle de volant, et gaz doux jusqu'au bout.",
+     "case": "trajectoires",
+     "corrige": [
+      "volant_corrige",
+      "patinage"
+     ]
+    },
+    {
+     "conseil": "Freine 130 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Hohe Acht": [
+    {
+     "conseil": "Freine court, la corde est cachée en haut.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 100 mètres avant la corde, et passe en quatrième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Eschbach": [
+    {
+     "conseil": "Un coup de frein à droite, un autre pour le gauche.",
+     "case": "freinage",
+     "corrige": []
+    },
+    {
+     "conseil": "Freine 90 mètres avant la corde, et passe en cinquième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Brünnchen": [
+    {
+     "conseil": "Deux droites, deux freinages : le deuxième est plus serré.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_trop_vite"
+     ]
+    },
+    {
+     "conseil": "Freine 90 mètres avant la corde, et passe en quatrième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Eiskurve": [
+    {
+     "conseil": "Freine droit, le virage est court.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "retro_en_virage"
+     ]
+    },
+    {
+     "conseil": "Freine 70 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Pflanzgarten": [
+    {
+     "conseil": "Un petit coup de frein en bas, puis gaz tout de suite.",
+     "case": "gaz",
+     "corrige": [
+      "relance",
+      "corde_lente"
+     ]
+    },
+    {
+     "conseil": "Vise 255 à la corde, en sixième.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente",
+      "corde_trop_vite",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Schwalbenschwanz": [
+    {
+     "conseil": "Freine court, l'autre Karoussel arrive.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 90 mètres avant la corde, et passe en cinquième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Kleines Karussell": [
+    {
+     "conseil": "Tiens le même angle : trois kilomètres à fond derrière.",
+     "case": "trajectoires",
+     "corrige": [
+      "volant_corrige"
+     ]
+    },
+    {
+     "conseil": "Freine 70 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Hohenrain-Schikane": [
+    {
+     "conseil": "Gros freinage, puis enchaîne droite et gauche.",
+     "case": "freinage",
+     "corrige": [
+      "frein_mou"
+     ]
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ]
+  },
+  "nurburgring_gp": {
+   "Virage 1": [
+    {
+     "conseil": "Freine droit, puis reste à droite pour le suivant.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "retro_en_virage"
+     ]
+    },
+    {
+     "conseil": "Freine 140 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Mercedes Arena": [
+    {
+     "conseil": "Ne plonge pas trop tôt, l'arène se referme.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_tot",
+      "braquage_tot"
+     ]
+    },
+    {
+     "conseil": "Vise 135 à la corde, en deuxième.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente",
+      "corde_trop_vite",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Mercedes Arena 2": [
+    {
+     "conseil": "Entre lentement, sors tôt vers le droite.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_trop_vite"
+     ]
+    },
+    {
+     "conseil": "Freine 100 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 5": [
+    {
+     "conseil": "Lève un peu, garde de la place pour freiner juste après.",
+     "case": "trajectoires",
+     "corrige": []
+    },
+    {
+     "conseil": "Freine 90 mètres avant la corde, et passe en cinquième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 6": [
+    {
+     "conseil": "Freine en redressant, et soigne la sortie.",
+     "case": "freinage",
+     "corrige": [
+      "relance"
+     ]
+    },
+    {
+     "conseil": "Freine 80 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Dunlop-Kehre": [
+    {
+     "conseil": "Freine dans la descente, et attends pour les gaz.",
+     "case": "gaz",
+     "corrige": [
+      "patinage",
+      "gaz_hesitant"
+     ]
+    },
+    {
+     "conseil": "Freine 130 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 10": [
+    {
+     "conseil": "Reste loin du vibreur de sortie, le droite arrive.",
+     "case": "trajectoires",
+     "corrige": []
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 11": [
+    {
+     "conseil": "Gaz tôt, la courbe d'après se prend à fond.",
+     "case": "gaz",
+     "corrige": [
+      "relance"
+     ]
+    },
+    {
+     "conseil": "Vise 165 à la corde, en quatrième.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente",
+      "corde_trop_vite",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Veedol-Schikane": [
+    {
+     "conseil": "Coupe bien les deux vibreurs, la voiture reste droite.",
+     "case": "trajectoires",
+     "corrige": [
+      "volant_corrige",
+      "corde_tard"
+     ]
+    },
+    {
+     "conseil": "Freine 100 mètres avant la corde, et passe en cinquième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 15": [
+    {
+     "conseil": "Attends la corde, puis à fond vers la ligne droite.",
+     "case": "gaz",
+     "corrige": [
+      "relance"
+     ]
+    },
+    {
+     "conseil": "Freine 110 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ]
+  },
+  "oulton_park": {
+   "Old Hall": [
+    {
+     "conseil": "Freine court, et tourne vers une corde cachée.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 80 mètres avant la corde, et passe en cinquième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Cascades": [
+    {
+     "conseil": "Freine en ligne, puis vise la corde du gauche.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "retro_en_virage"
+     ]
+    },
+    {
+     "conseil": "Freine 110 mètres avant la corde, et passe en sixième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Shell Oils Corner": [
+    {
+     "conseil": "Gros freinage, et patiente jusqu'à la deuxième corde.",
+     "case": "freinage",
+     "corrige": [
+      "frein_mou",
+      "gaz_hesitant"
+     ]
+    },
+    {
+     "conseil": "Freine 130 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Britten's": [
+    {
+     "conseil": "Freine droit, coupe les vibreurs, et redresse avant les gaz.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "volant_sortie",
+      "patinage"
+     ]
+    },
+    {
+     "conseil": "Freine 110 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Hislop's": [
+    {
+     "conseil": "Freine droit avant la chicane.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "retro_en_virage"
+     ]
+    },
+    {
+     "conseil": "Freine 110 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Knickerbrook": [
+    {
+     "conseil": "Garde le frein un peu, le droite se referme.",
+     "case": "freinage",
+     "corrige": [
+      "roue_libre"
+     ]
+    },
+    {
+     "conseil": "Vise 150 à la corde, en troisième.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente",
+      "corde_trop_vite",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Druids": [
+    {
+     "conseil": "Freine court, et attends la deuxième corde.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "corde_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 80 mètres avant la corde, et passe en cinquième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Lodge Corner": [
+    {
+     "conseil": "Freine droit, et sors large dans la descente.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "volant_sortie"
+     ]
+    },
+    {
+     "conseil": "Freine 130 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ]
+  },
+  "paul_ricard": {
+   "S de la Verrerie": [
+    {
+     "conseil": "Pose-la bien au gauche, le droite suit tout seul.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_tard"
+     ]
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage de l'Hôtel": [
+    {
+     "conseil": "Freine en tournant un peu, la corde est au gauche.",
+     "case": "freinage",
+     "corrige": [
+      "roue_libre"
+     ]
+    },
+    {
+     "conseil": "Freine 170 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage du Camp": [
+    {
+     "conseil": "Reste patient, il est plus lent qu'il en a l'air.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_trop_vite"
+     ]
+    },
+    {
+     "conseil": "Vise 95 à la corde, en première.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente",
+      "corde_trop_vite",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Double Droite du Beausset": [
+    {
+     "conseil": "Entre doucement, et accélère à la deuxième corde.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_trop_vite",
+      "frein_sortie"
+     ]
+    },
+    {
+     "conseil": "Freine 200 mètres avant la corde, et passe en quatrième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage de Bendor": [
+    {
+     "conseil": "Freine en ligne, puis tourne franchement.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "volant_corrige"
+     ]
+    },
+    {
+     "conseil": "Freine 100 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage du Lac": [
+    {
+     "conseil": "Reste à gauche en sortie pour préparer le dernier.",
+     "case": "trajectoires",
+     "corrige": []
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage du Pont": [
+    {
+     "conseil": "Sacrifie l'entrée, la ligne droite est longue.",
+     "case": "trajectoires",
+     "corrige": [
+      "relance",
+      "corde_trop_vite"
+     ]
+    },
+    {
+     "conseil": "Freine 50 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ]
+  },
+  "red_bull_ring": {
+   "Niki Lauda Kurve": [
+    {
+     "conseil": "Prends le vibreur, la montée t'aide à freiner.",
+     "case": "trajectoires",
+     "corrige": [
+      "frein_tot",
+      "corde_tard"
+     ]
+    },
+    {
+     "conseil": "Freine 100 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Interwetten Kurve": [
+    {
+     "conseil": "Freine en haut de la côte, et attends avant les gaz.",
+     "case": "gaz",
+     "corrige": [
+      "patinage",
+      "gaz_hesitant"
+     ]
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Rauch Kurve": [
+    {
+     "conseil": "Freine un peu avant la descente, la voiture glisse dehors.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tard"
+     ]
+    },
+    {
+     "conseil": "Freine 130 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 6": [
+    {
+     "conseil": "Vitesse d'abord, pose-la doucement sur la corde.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente"
+     ]
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en quatrième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Graz Kurve": [
+    {
+     "conseil": "Garde le même angle de volant jusqu'au bout.",
+     "case": "trajectoires",
+     "corrige": [
+      "volant_corrige"
+     ]
+    },
+    {
+     "conseil": "Freine 80 mètres avant la corde, et passe en cinquième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Jochen Rindt Kurve": [
+    {
+     "conseil": "Un coup de frein court, et regarde déjà le dernier virage.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "corde_lente"
+     ]
+    },
+    {
+     "conseil": "Freine 80 mètres avant la corde, et passe en sixième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 10": [
+    {
+     "conseil": "Laisse filer dehors, sans dépasser le vibreur.",
+     "case": "trajectoires",
+     "corrige": [
+      "volant_sortie"
+     ]
+    },
+    {
+     "conseil": "Freine 80 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ]
+  },
+  "road_atlanta": {
+   "Virage 3": [
+    {
+     "conseil": "Freine court, et coupe le vibreur.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "corde_tard"
+     ]
+    },
+    {
+     "conseil": "Freine 110 mètres avant la corde, et passe en quatrième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 5": [
+    {
+     "conseil": "Laisse filer jusqu'au vibreur, la montée te tient.",
+     "case": "trajectoires",
+     "corrige": [
+      "volant_sortie"
+     ]
+    },
+    {
+     "conseil": "Freine 60 mètres avant la corde, et passe en sixième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 6": [
+    {
+     "conseil": "Gros freinage droit, et ne garde pas trop de vitesse pour le suivant.",
+     "case": "freinage",
+     "corrige": [
+      "frein_mou",
+      "corde_trop_vite"
+     ]
+    },
+    {
+     "conseil": "Freine 90 mètres avant la corde, et passe en cinquième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 7": [
+    {
+     "conseil": "Soigne la sortie, la grande ligne droite est après.",
+     "case": "gaz",
+     "corrige": [
+      "relance"
+     ]
+    },
+    {
+     "conseil": "Freine 70 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 10": [
+    {
+     "conseil": "Gros freinage droit, puis monte vers le pont.",
+     "case": "freinage",
+     "corrige": [
+      "frein_mou",
+      "braquage_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ]
+  },
+  "sebring": {
+   "Virage 1": [
+    {
+     "conseil": "Tourne en confiance, c'est bosselé mais ça tient.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente",
+      "braquage_tard"
+     ]
+    },
+    {
+     "conseil": "Freine 90 mètres avant la corde, et passe en cinquième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 3": [
+    {
+     "conseil": "Freine droit, puis enchaîne sans gaz trop tôt.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "patinage"
+     ]
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 5": [
+    {
+     "conseil": "Tiens la voiture à gauche, la sortie s'ouvre.",
+     "case": "trajectoires",
+     "corrige": []
+    },
+    {
+     "conseil": "Freine 70 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Hairpin": [
+    {
+     "conseil": "Gros freinage, puis gaz tout doux.",
+     "case": "gaz",
+     "corrige": [
+      "patinage",
+      "frein_mou"
+     ]
+    },
+    {
+     "conseil": "Freine 130 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 10": [
+    {
+     "conseil": "Freine tard mais droit, le virage est court.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "braquage_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 130 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Tower Turn": [
+    {
+     "conseil": "Ralentis bien, la corde est tard.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_trop_vite",
+      "corde_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 100 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Gendebien Bend": [
+    {
+     "conseil": "Garde l'élan, et reste à gauche en sortie.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente"
+     ]
+    },
+    {
+     "conseil": "Freine 110 mètres avant la corde, et passe en quatrième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Le Mans Curve": [
+    {
+     "conseil": "Gaz tôt ici, tu gagnes sur toute la ligne droite.",
+     "case": "gaz",
+     "corrige": [
+      "relance"
+     ]
+    },
+    {
+     "conseil": "Freine 80 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 17": [
+    {
+     "conseil": "Reste au milieu sur les bosses, et attends la corde.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_tot",
+      "patinage"
+     ]
+    },
+    {
+     "conseil": "Freine 140 mètres avant la corde, et passe en quatrième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ]
+  },
+  "spa": {
+   "La Source": [
+    {
+     "conseil": "Entre lentement, et sors large vers la descente.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_trop_vite",
+      "volant_sortie"
+     ]
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Les Combes": [
+    {
+     "conseil": "Freine droit en haut de la côte, puis enchaîne le gauche.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "retro_en_virage"
+     ]
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Bruxelles": [
+    {
+     "conseil": "Patiente, la corde est très loin dans le virage.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_tot",
+      "braquage_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 150 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Speaker Corner": [
+    {
+     "conseil": "Un petit coup de frein, et reste à gauche en sortie.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot"
+     ]
+    },
+    {
+     "conseil": "Vise 175 à la corde, en quatrième.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente",
+      "corde_trop_vite",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Pouhon": [
+    {
+     "conseil": "Un seul coup de volant, et tiens jusqu'à la deuxième corde.",
+     "case": "trajectoires",
+     "corrige": [
+      "volant_corrige",
+      "corde_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 90 mètres avant la corde, et passe en sixième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Fagnes": [
+    {
+     "conseil": "Garde de la place à droite pour le deuxième virage.",
+     "case": "trajectoires",
+     "corrige": []
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en quatrième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Campus": [
+    {
+     "conseil": "Sors propre, c'est à fond jusqu'à la chicane.",
+     "case": "gaz",
+     "corrige": [
+      "relance",
+      "patinage"
+     ]
+    },
+    {
+     "conseil": "Freine 80 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Chicane": [
+    {
+     "conseil": "Freine tard mais droit, et garde l'arrière pour la ligne droite.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "patinage"
+     ]
+    },
+    {
+     "conseil": "Freine 190 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ]
+  },
+  "suzuka": {
+   "First Corner": [
+    {
+     "conseil": "Garde du frein en tournant, le deuxième est plus serré.",
+     "case": "freinage",
+     "corrige": [
+      "roue_libre",
+      "corde_trop_vite"
+     ]
+    },
+    {
+     "conseil": "Freine 130 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "S Curves": [
+    {
+     "conseil": "Trouve le rythme, une main souple, jamais de coup sec.",
+     "case": "trajectoires",
+     "corrige": [
+      "volant_corrige"
+     ]
+    },
+    {
+     "conseil": "Freine 70 mètres avant la corde, et passe en cinquième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Gyaku Bank": [
+    {
+     "conseil": "Ralentis un peu plus, la piste ne te tient pas ici.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_trop_vite"
+     ]
+    },
+    {
+     "conseil": "Vise 180 à la corde, en quatrième.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente",
+      "corde_trop_vite",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Degner 2": [
+    {
+     "conseil": "Freine droit entre les deux, et ne mords pas trop dehors.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "retro_en_virage"
+     ]
+    },
+    {
+     "conseil": "Freine 110 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Hairpin": [
+    {
+     "conseil": "Gaz tout doux, l'arrière part vite ici.",
+     "case": "gaz",
+     "corrige": [
+      "patinage"
+     ]
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Spoon Curve": [
+    {
+     "conseil": "Oublie la première corde, c'est la deuxième qui compte.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 80 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Hitachi Astemo Chicane": [
+    {
+     "conseil": "Freine droit, et redresse avant de réaccélérer.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "volant_sortie",
+      "patinage"
+     ]
+    },
+    {
+     "conseil": "Freine 140 mètres avant la corde, et passe en première.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ]
+  },
+  "watkins_glen": {
+   "The Ninety": [
+    {
+     "conseil": "Freine dans la descente, et utilise toute la sortie.",
+     "case": "trajectoires",
+     "corrige": [
+      "volant_sortie"
+     ]
+    },
+    {
+     "conseil": "Freine 100 mètres avant la corde, et passe en quatrième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Carousel": [
+    {
+     "conseil": "Garde la vitesse, puis patiente avant de sortir.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente"
+     ]
+    },
+    {
+     "conseil": "Vise 285 à la corde, en septième.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_lente",
+      "corde_trop_vite",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 6": [
+    {
+     "conseil": "Freine un peu avant la descente, la voiture s'allège.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tard"
+     ]
+    },
+    {
+     "conseil": "Freine 120 mètres avant la corde, et passe en quatrième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "The Toe": [
+    {
+     "conseil": "Corde tard, et gaz dans la montée.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_tot",
+      "braquage_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 110 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "The Heel": [
+    {
+     "conseil": "Freine droit, puis tourne une seule fois.",
+     "case": "freinage",
+     "corrige": [
+      "braquage_tot",
+      "volant_corrige"
+     ]
+    },
+    {
+     "conseil": "Freine 110 mètres avant la corde, et passe en troisième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 9": [
+    {
+     "conseil": "La piste ne t'aide pas, entre moins vite.",
+     "case": "trajectoires",
+     "corrige": [
+      "corde_trop_vite"
+     ]
+    },
+    {
+     "conseil": "Freine 100 mètres avant la corde, et passe en deuxième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ],
+   "Virage 11": [
+    {
+     "conseil": "Un coup de frein court, attention au rail en sortie.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot"
+     ]
+    },
+    {
+     "conseil": "Freine 60 mètres avant la corde, et passe en sixième.",
+     "case": "freinage",
+     "corrige": [
+      "frein_tot",
+      "frein_tard",
+      "frein_absent",
+      "rapport_haut",
+      "rapport_bas"
+     ]
+    }
+   ]
+  }
+ }
+}

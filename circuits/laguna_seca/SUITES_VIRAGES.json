@@ -1,0 +1,1 @@
+{"circuit":"laguna_seca","regle":"temps entre la sortie d'un virage et le freinage du suivant, à la vitesse de l'IA ; même calcul que volet/a_l_ecran.py","suites":{"moins de 3.0 s":[["Virage 10","Virage 11"],["Andretti Hairpin","Virage 3"]],"moins de 1.5 s":[]}}

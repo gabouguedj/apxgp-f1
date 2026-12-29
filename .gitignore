@@ -1,0 +1,12 @@
+/.venv/
+__pycache__/
+*.pyc
+*.log
+/voix/
+/sauvegarde/
+/seances/
+/lanceur/seances/
+/lanceur/fiches_course/
+/outils/acevo_descripteurs.pb
+/joueurs/
+/_retires/

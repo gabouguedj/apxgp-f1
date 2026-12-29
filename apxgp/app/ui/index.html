@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APXGP — Lumen Apex</title>
+  <link rel="stylesheet" href="css/polices.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/ecrans.css">
+  <link rel="stylesheet" href="css/polish_mode.css">
+  <link rel="stylesheet" href="css/saison.css">
+  <link rel="stylesheet" href="css/joueur.css">
+  <link rel="stylesheet" href="css/entrainement.css">
+  <link rel="stylesheet" href="css/programme.css">
+  <link rel="stylesheet" href="css/analyse.css">
+  <link rel="stylesheet" href="css/ecole.css">
+  <link rel="stylesheet" href="css/partage.css">
+  <link rel="stylesheet" href="css/chronos_virages.css">
+  <link rel="stylesheet" href="css/controle.css">
+</head>
+<body>
+
+  <!-- Fond : UNE seule toile WebGL pour toute l'application -->
+  <canvas id="toile-3d"></canvas>
+  <div id="voile"></div>
+
+  <!-- Logo : sa place finale est en haut à gauche ; l'intro le part du centre -->
+  <div id="logo" aria-label="Lumen Apex">
+    <span class="mot" id="logo-mot"></span>
+    <span class="sous-mot" id="logo-sous-mot"><b>APXGP</b> · lanceur sim racing</span>
+  </div>
+
+  <!-- ====================== É0 : INTRO ====================== -->
+  <section id="ecran-intro" class="ecran">
+    <div id="ligne-depart"></div>
+    <div id="passer-intro" class="aide"><span class="touche">Entrée</span> passer l'intro</div>
+  </section>
+
+  <!-- ====================== É1 : CARROUSEL ====================== -->
+  <section id="ecran-carrousel" class="ecran">
+    <div id="monogramme"></div>
+    <div id="infos-jeu">
+      <div class="surtitre">
+        <span class="trait"></span>
+        <span class="libelle-petit" id="infos-rang">Jeu</span>
+      </div>
+      <h1 id="nom-jeu"></h1>
+      <p id="sous-titre-jeu"></p>
+      <div id="fiches-jeu"></div>
+    </div>
+    <div id="rangee-cartes"></div>
+  </section>
+
+  <!-- ============ É1b : MODE MARCO (greffe Atelier ACE) ============ -->
+  <section id="ecran-mode" class="ecran">
+    <div id="panneau-mode">
+      <div id="mode-onglets" data-ligne="onglets">
+        <button class="onglet" data-onglet="entrainements">Entraînement</button>
+        <button class="onglet" data-onglet="ecole">École</button>
+        <button class="onglet" data-onglet="competences">Compétences</button>
+        <button class="onglet" data-onglet="stats">Statistiques</button>
+        <button class="onglet" data-onglet="analyse" hidden>Analyse</button>
+        <button class="onglet" data-onglet="coach">Coach</button>
+        <button class="onglet" data-onglet="carte">À la carte</button>
+        <button type="button" id="aventure-grisee" aria-disabled="true" title="Bientôt">Aventure <small>bientôt</small></button>
+        <span class="aide-onglets cliquable" data-aide="menu" title="Onglet suivant"><span class="touche">Tab</span></span>
+        <button id="mode-joueur" type="button" title="Changer de joueur" hidden></button>
+        <button id="mode-videos" type="button" title="Ouvrir le dossier des parties filmées"><i></i>Mes vidéos</button>
+      </div>
+      <div id="mode-colonne">
+        <div id="mode-case">
+          <div class="bandeau"><b>MARCO</b><span>INGÉNIEUR DE COURSE</span></div>
+          <div class="cadre"><img id="mode-marco-img" class="marco-tete" src="fonds/marco_0.png" alt="Marco"><span class="radio"><i></i>RADIO</span></div>
+        </div>
+        <div id="mode-bulle"><div id="mode-bulle-texte"></div></div>
+      </div>
+      <div id="mode-droite">
+        <div class="mode-vue" data-vue="histoire"><div id="saison"></div></div>
+        <div class="mode-vue" data-vue="stats" hidden>
+          <div class="st-haut"><h2>TES <em>STATISTIQUES</em></h2><div class="s-compte" id="stats-compte"></div></div>
+          <div id="mode-tuiles"></div>
+          <div class="st-corps">
+            <div class="st-bloc" style="display:none"><h3>Ta saison</h3><div id="stats-chapitres" data-ligne="chapitres_s"></div></div>
+            <div class="st-bloc"><h3>Où tu perds du temps</h3><div id="mode-points"></div></div>
+          </div>
+        </div>
+        <div class="mode-vue" data-vue="coach" hidden>
+          <span class="sur-titre">TU PEUX CHANGER MÊME PENDANT QUE TU ROULES</span>
+          <h2>LA RADIO <em>DE MARCO</em></h2>
+          <div class="mode-reglage" data-ligne="volume">
+            <span class="nom-reglage">Volume</span>
+            <button class="bouton-rond" id="mode-volume-moins">−</button>
+            <span id="mode-volume-barre" class="barre-reglage curseur" role="slider" aria-label="Volume de Marco" aria-valuemin="0" aria-valuemax="100"><i></i><s></s></span>
+            <button class="bouton-rond" id="mode-volume-plus">+</button>
+            <b id="mode-volume-val" class="val-reglage">100</b>
+          </div>
+          <div class="mode-reglage" data-ligne="bavardage">
+            <span class="nom-reglage">Il parle</span>
+            <div id="mode-bavardage" class="pilules"></div><span id="mode-bavardage-dit" class="dit-reglage"></span>
+          </div>
+          <div class="mode-reglage colonne" data-ligne="sujets">
+            <span class="nom-reglage">Il te parle de</span>
+            <div id="mode-sujets" class="cases"></div>
+          </div>
+        </div>
+        <div class="mode-vue" data-vue="carte" hidden>
+          <span class="sur-titre">IMOLA · FERRARI SF-25 · ESSAIS LIBRES</span>
+          <h2>À LA <em>CARTE</em></h2>
+          <div class="mode-reglage colonne" data-ligne="heure">
+            <span class="nom-reglage">Heure de départ <b id="mode-heure-val" class="val-reglage">18:00</b></span>
+            <div id="mode-heure-ciel" class="ciel"><input id="mode-heure" type="range" min="360" max="1260" step="15" value="1080"></div>
+            <div class="graduations"><span>06:00</span><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span></div>
+          </div>
+          <div class="mode-reglage" data-ligne="meteo">
+            <span class="nom-reglage">Météo</span>
+            <div id="mode-meteo" class="pilules"></div>
+          </div>
+          <div id="carte-apercu" data-meteo="soleil" aria-hidden="true"><i class="astre"></i><i class="temps"></i><b id="carte-apercu-nom">Imola</b></div>
+        </div>
+        <div class="mode-vue" data-vue="entrainements" hidden><div id="programme" hidden></div><div id="entrainement"></div></div>
+        <div class="mode-vue" data-vue="analyse" hidden><div id="analyse"></div></div>
+        <div class="mode-vue" data-vue="ecole" hidden><div id="ecole"></div></div>
+        <div class="mode-vue" data-vue="competences" hidden>
+          <div class="comp-haut"><h2>TES <em>COMPÉTENCES</em></h2><div id="comp-tete"></div></div>
+          <div id="mode-competences"></div>
+        </div>
+        <div id="mode-boutons" data-ligne="boutons">
+          <button class="bouton-lancer" id="mode-bouton-marco">S'entraîner <span class="touche">Entrée</span></button>
+          <span id="mode-boutons-plus"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== É2 : CHOIX DE LA JANTE ====================== -->
+  <section id="ecran-volant" class="ecran">
+    <div id="panneau-volant" class="verre">
+      <div class="tete">
+        <div>
+          <span class="libelle-petit">Départ</span>
+          <h2>Prêt à rouler</h2>
+          <div class="pour-jeu">pour <b id="volant-pour-jeu"></b></div>
+        </div>
+      </div>
+      <div class="actions">
+        <div class="aide cliquable" data-aide="retour"><span class="touche">Échap</span> retour</div>
+        <button class="bouton-lancer" id="bouton-lancer">Lancer <span class="touche">Entrée</span></button>
+      </div>
+      <div id="rangee-volants"></div>
+    </div>
+  </section>
+
+  <!-- ====================== É3 : SÉQUENCE DE DÉPART ====================== -->
+  <section id="ecran-lancement" class="ecran">
+    <div class="fond-sombre"></div>
+    <div id="lancement-tete">
+      <span class="libelle-petit">Séquence de départ</span>
+      <h2 id="lancement-jeu"></h2>
+      <div id="lancement-volant"></div>
+    </div>
+    <div id="rampe-feux"></div>
+    <div id="checklist" class="verre"></div>
+    <div id="actions-echec">
+      <button class="bouton" data-action="reessayer">Réessayer</button>
+      <button class="bouton attention" data-action="ignorer">Ignorer l'étape</button>
+      <button class="bouton danger" data-action="annuler">Annuler</button>
+    </div>
+    <div id="message-fin"></div>
+    <div id="lancement-aide">
+      <div class="aide cliquable" data-aide="retour"><span class="touche">Échap</span> annuler le lancement</div>
+    </div>
+  </section>
+
+  <!-- ====================== É4 : EN PISTE (statique, sans WebGL) ====================== -->
+  <section id="ecran-piste" class="ecran">
+    <div class="contenu">
+      <div class="drapeau" id="piste-drapeau"></div>
+      <h1 id="piste-titre">En piste</h1>
+      <div id="piste-jeu"></div>
+      <div id="piste-detail"></div>
+      <div id="piste-chrono" class="mono">00:00:00</div>
+      <div id="piste-chrono-lib" class="libelle-petit">Durée de la session</div>
+      <div class="actions">
+        <button class="bouton" data-action="retour">Retour au lanceur</button>
+        <button class="bouton danger" data-action="quitter">Fermer APXGP</button>
+      </div>
+    </div>
+    <div id="piste-pastilles"></div>
+  </section>
+
+  <!-- ====================== MENU (Tab / Start) ====================== -->
+  <section id="ecran-menu" class="ecran">
+    <div id="panneau-menu" class="verre">
+      <button class="bouton-rond" id="fermer-menu" title="Fermer le menu" aria-label="Fermer le menu">×</button>
+      <span class="libelle-petit">Menu</span>
+      <h2>Réglages</h2>
+      <div id="lignes-menu"></div>
+      <div class="pied-menu">Polices Unbounded, Saira, JetBrains Mono (licence OFL) · three.js et howler.js (licence MIT) · sons d'interface fabriqués par le code.</div>
+    </div>
+  </section>
+
+  <!-- ====================== APPRENTISSAGE DES BOUTONS DU VOLANT ====================== -->
+  <section id="ecran-apprendre" class="ecran">
+    <div class="boite verre">
+      <span class="libelle-petit">Apprentissage des boutons</span>
+      <p id="apprendre-consigne"></p>
+      <div id="apprendre-detail"></div>
+      <div id="apprendre-progres"></div>
+      <div class="choix-apprendre"><button class="bouton" data-appr="Enter">Passer cette étape</button><button class="bouton danger" data-appr="Escape">Abandonner</button></div>
+    </div>
+  </section>
+
+  <!-- Barre d'état commune (pastilles des périphériques, aides, heure) -->
+  <footer id="barre-etat">
+    <div class="pastilles" id="pastilles"></div>
+    <span class="badge-demo" id="badge-demo" hidden>Mode démo</span>
+    <div class="aides" id="aides"></div>
+    <span class="heure mono" id="heure">--:--</span>
+  </footer>
+
+  
+  <div id="question-quitter" hidden>
+    <div class="boite-quitter" role="alertdialog" aria-labelledby="quitter-titre">
+      <h2 id="quitter-titre">Quitter APXGP ?</h2>
+      <div class="choix-quitter">
+        <button class="bouton danger" data-quitter="oui">Oui</button>
+        <button class="bouton" data-quitter="non">Non</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Effets de fin de séquence -->
+  <div id="trainee"></div>
+  <div id="flash"></div>
+  <div id="rideau"></div>
+  <div id="grain"></div>
+  <div id="notification"></div>
+  <div id="compteur-fps"></div>
+
+  <!-- Bibliothèques embarquées (aucun accès réseau) -->
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/howler.core.min.js"></script>
+
+  <!-- Nos scripts, dans l'ordre où ils dépendent les uns des autres -->
+  <script src="js/outils.js"></script>
+  <script src="js/pont.js"></script>
+  <script src="audio/musique.js"></script>
+  <script src="js/sons.js"></script>
+  <script src="js/scene3d.js"></script>
+  <script src="js/entrees.js"></script>
+  <script src="js/illustrations.js"></script>
+  <script src="js/ecran_intro.js"></script>
+  <script src="js/ecran_carrousel.js"></script>
+  <script src="js/soleil.js"></script>
+  <script src="js/traces.js"></script>
+  <script src="js/sans_aventure.js"></script>
+  <script src="js/ecran_entrainement.js"></script>
+  <script src="js/programme.js"></script>
+  <script src="js/ecran_ecole.js"></script>
+  <script src="js/analyse.js"></script>
+  <script src="js/carte_reglage.js"></script>
+  <script src="js/ecran_analyse.js"></script>
+  <script src="js/chronos_virages.js"></script>
+  <script src="js/fetes.js"></script>
+  <script src="js/ecran_mode.js"></script>
+  <script src="js/ecran_joueur.js"></script>
+  <script src="js/ecran_volant.js"></script>
+  <script src="js/ecran_lancement.js"></script>
+  <script src="js/ecran_piste.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/polish_mode.js"></script>
+</body>
+</html>

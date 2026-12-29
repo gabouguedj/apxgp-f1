@@ -1,0 +1,1 @@
+{"circuit":"imola","regle":"temps entre la sortie d'un virage et le freinage du suivant, à la vitesse de l'IA ; même calcul que volet/a_l_ecran.py","suites":{"moins de 3.0 s":[["Villeneuve","Tosa"],["Rivazza 1","Rivazza 2"]],"moins de 1.5 s":[["Rivazza 1","Rivazza 2"]]}}
